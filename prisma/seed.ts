@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 
 import { prisma } from "../lib/prisma";
@@ -5,6 +6,7 @@ import { prisma } from "../lib/prisma";
 import { skillNames } from "./seed/skills";
 import { expertiseDefinitions } from "./seed/expertises";
 import { traits } from "./seed/traits";
+import { genes } from "./seed/genes";
 
 async function seedSkills() {
     for (const name of skillNames) {
@@ -130,6 +132,146 @@ async function seedTraits() {
     console.log(`Seeded ${traits.length} traits.`);
 }
 
+type SeedGene = {
+    defName: string;
+    source: string;
+    iconURL: string;
+    iconColor?: string | null;
+};
+
+function getGeneIconURL(gene: SeedGene): string {
+    const drugTypes = [
+        "AddictionImmune",
+        "AddictionResistant",
+        "AddictionSensitivity",
+        "ChemicalDependency",
+    ];
+
+    // Drug-related genes
+    for (const type of drugTypes) {
+        if (gene.defName.startsWith(`${type}_`)) {
+            const drug = gene.defName
+                .slice(type.length + 1)
+                .toLowerCase();
+
+            return `genes/biotech/${type}_${drug}.png`;
+        }
+    }
+
+    const skillTypes = [
+        "PassionAdd",
+        "PassionDrop",
+        "Remarkable",
+        "Poor",
+        "Strong",
+        "Terrible",
+    ];
+
+    // Skill-related genes
+    for (const type of skillTypes) {
+        let defName = gene.defName;
+
+        // Aptitude genes use names such as AptitudePoor_Plants.
+        if (defName.startsWith("Aptitude")) {
+            defName = defName.slice("Aptitude".length);
+        }
+
+        if (defName.startsWith(`${type}_`)) {
+            const skill = defName
+                .slice(type.length + 1)
+                .toLowerCase();
+
+            return `genes/biotech/${type}_${skill}.png`;
+        }
+    }
+
+    // Unique genes: use the original RimWorld icon asset filename.
+    if (gene.iconURL) {
+        const filename = gene.iconURL.split("/").pop();
+
+        if (filename) {
+            return `genes/biotech/${filename}.png`;
+        }
+    }
+
+    return "";
+}
+async function seedGenes() {
+    for (const gene of genes) {
+        const geneRecord = await prisma.gene.upsert({
+            where: {
+                defName: gene.defName,
+            },
+            update: {
+                name: gene.name,
+                description: gene.description,
+                source: gene.source,
+                category: gene.category,
+                iconURL: getGeneIconURL(gene),
+                iconColor: gene.iconColor ?? null,
+                metabolism: gene.metabolism,
+                complexity: gene.complexity,
+                architeCost: gene.architeCost,
+            },
+            create: {
+                defName: gene.defName,
+                name: gene.name,
+                description: gene.description,
+                source: gene.source,
+                category: gene.category,
+                iconURL: getGeneIconURL(gene),
+                iconColor: gene.iconColor ?? null,
+                metabolism: gene.metabolism,
+                complexity: gene.complexity,
+                architeCost: gene.architeCost,
+            },
+        });
+
+        const traitLinks: {
+            traitId: number;
+            relationship: "FORCED" | "SUPPRESSED";
+        }[] = [];
+
+        for (const traitLink of gene.traits) {
+            const trait = await prisma.trait.findUnique({
+                where: {
+                    defName: traitLink.defName,
+                },
+            });
+
+            if (!trait) {
+                throw new Error(
+                    `Trait "${traitLink.defName}" not found for gene "${gene.defName}".`
+                );
+            }
+
+            traitLinks.push({
+                traitId: trait.id,
+                relationship: traitLink.relationship,
+            });
+        }
+
+        // Refresh this gene's trait relationships from the seed data.
+        await prisma.geneTrait.deleteMany({
+            where: {
+                geneId: geneRecord.id,
+            },
+        });
+
+        for (const traitLink of traitLinks) {
+            await prisma.geneTrait.create({
+                data: {
+                    geneId: geneRecord.id,
+                    traitId: traitLink.traitId,
+                    relationship: traitLink.relationship,
+                },
+            });
+        }
+    }
+
+    console.log(`Seeded ${genes.length} genes.`);
+}
+
 async function seedColonistGallery() {
     const colonists = await prisma.colonist.findMany({
         where: {
@@ -182,11 +324,12 @@ async function seedColonistGallery() {
 }
 
 async function main() {
-    await seedSkills();
-    await seedColonistSkills();
-    await seedExpertises();
-    await seedTraits();
-    await seedColonistGallery();
+    // await seedSkills();
+    // await seedColonistSkills();
+    // await seedExpertises();
+    // await seedTraits();
+    await seedGenes();
+    // await seedColonistGallery();
 }
 
 main()

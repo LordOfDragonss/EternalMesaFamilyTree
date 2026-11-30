@@ -8,6 +8,7 @@ import {
     Card,
     Divider,
     Group,
+    Image,
     Modal,
     SimpleGrid,
     Stack,
@@ -34,6 +35,7 @@ import {
 } from "lucide-react";
 import GenesEditor from "./GenesEditor";
 import GeneInfoTooltip from "./GeneInfoTooltip";
+import GeneIcon from "./GeneIcon";
 
 type GeneType = "ENDOGENE" | "XENOGENE";
 
@@ -45,6 +47,7 @@ type Gene = {
     source: string;
     category: string | null;
     iconURL: string | null;
+    iconColor: string | null;
     metabolism: number;
     complexity: number;
     architeCost: number;
@@ -1293,26 +1296,33 @@ function GeneGrid({
                 >
                     <Box
                         style={{
-                            aspectRatio: "1",
+                            minHeight: 116,
                             borderRadius: 8,
                             background: "#242424",
                             border: "1px solid #383838",
                             display: "flex",
                             flexDirection: "column",
                             alignItems: "center",
-                            justifyContent: "center",
-                            gap: 6,
-                            padding: 6,
+                            justifyContent: "flex-start",
+                            gap: 8,
+                            padding: "10px 6px",
                         }}
                     >
-                        <Dna size={30} color="#A47791" />
+                        <GeneIcon
+                            iconURL={entry.gene.iconURL}
+                            iconColor={entry.gene.iconColor}
+                            name={entry.gene.name}
+                            size={40}
+                        />
 
                         <Text
                             size="xs"
                             ta="center"
                             lineClamp={2}
                             style={{
+                                width: "100%",
                                 overflowWrap: "anywhere",
+                                lineHeight: 1.3,
                             }}
                         >
                             {entry.gene.name}

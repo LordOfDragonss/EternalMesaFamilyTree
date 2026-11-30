@@ -20,6 +20,7 @@ import {
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import GeneInfoTooltip from "./GeneInfoTooltip";
+import GeneIcon from "./GeneIcon";
 import {
     Dna,
     Plus,
@@ -37,6 +38,7 @@ type Gene = {
     source: string;
     category: string | null;
     iconURL: string | null;
+    iconColor: string | null;
     metabolism: number;
     complexity: number;
     architeCost: number;
@@ -301,9 +303,12 @@ export default function GenesEditor({
                                         align="center"
                                         gap={4}
                                     >
-                                        <Dna
-                                            size={24}
-                                            color="#D6AFC3"
+                                        <GeneIcon
+                                            iconURL={gene.iconURL}
+                                            iconColor={gene.iconColor}
+                                            name={gene.name}
+                                            size={40}
+                                            fallbackColor="#D6AFC3"
                                         />
 
                                         <Text
@@ -495,9 +500,12 @@ export default function GenesEditor({
                                                     align="center"
                                                     gap={5}
                                                 >
-                                                    <Dna
-                                                        size={28}
-                                                        color={
+                                                    <GeneIcon
+                                                        iconURL={gene.iconURL}
+                                                        iconColor={gene.iconColor}
+                                                        name={gene.name}
+                                                        size={40}
+                                                        fallbackColor={
                                                             isSelected
                                                                 ? "#D6AFC3"
                                                                 : "#C797AF"

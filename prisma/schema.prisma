@@ -772,6 +772,7 @@ model Gene {
   category String?
 
   iconURL String?
+  iconColor String?
 
   metabolism  Int @default(0)
   complexity  Int @default(0)

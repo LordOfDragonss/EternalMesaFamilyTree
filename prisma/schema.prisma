@@ -67,6 +67,16 @@ enum ReferenceMaterialType {
   OTHER
 }
 
+enum GeneType {
+  ENDOGENE
+  XENOGENE
+}
+
+enum GeneTraitRelationship {
+  FORCED
+  SUPPRESSED
+}
+
 model Colonist {
   id        Int     @id @default(autoincrement())
   firstName String
@@ -114,6 +124,13 @@ model Colonist {
 
   colonistSkills ColonistSkill[]
   colonistTraits ColonistTrait[]
+  colonistGenes  GeneColonist[]
+
+  // Genetic identity and preset tracking
+  geneIdentityName  String?
+  genePresetId      Int?
+  genePresetVersion Int?
+  genePreset GenePreset? @relation(fields: [genePresetId],references: [id],onDelete: SetNull)
 
   locations      Location[]
   bedAssignments DoubleBedAssignment[]
@@ -122,6 +139,8 @@ model Colonist {
   relicOwnerships RelicOwnership[]
 
   storyAssociations StoryColonist[]
+
+  @@index([genePresetId])
 }
 
 model ColonistImage {
@@ -301,18 +320,21 @@ model Trait {
   description String?
 
   colonistTraits ColonistTrait[]
+  geneTraits     GeneTrait[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model ColonistTrait {
-  id         Int @id @default(autoincrement())
+  id         Int  @id @default(autoincrement())
   colonistId Int
   traitId    Int
+  geneId     Int?
 
   colonist Colonist @relation(fields: [colonistId], references: [id], onDelete: Cascade)
   trait    Trait    @relation(fields: [traitId], references: [id], onDelete: Cascade)
+  gene     Gene?    @relation(fields: [geneId], references: [id], onDelete: SetNull)
 
   @@unique([colonistId, traitId])
 }
@@ -738,4 +760,83 @@ model DoubleBedAssignment {
 
   @@index([bedId, vacatedAt])
   @@index([colonistId, vacatedAt])
+}
+
+model Gene {
+  id          Int     @id @default(autoincrement())
+  defName     String  @unique
+  name        String
+  description String? @db.Text
+
+  source   String
+  category String?
+
+  iconURL String?
+
+  metabolism  Int @default(0)
+  complexity  Int @default(0)
+  architeCost Int @default(0)
+
+  colonistGenes  GeneColonist[]
+  geneTraits     GeneTrait[]
+  colonistTraits ColonistTrait[]
+  presetEntries  GenePresetEntry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([source])
+  @@index([category])
+}
+
+model GeneTrait {
+  id           Int                   @id @default(autoincrement())
+  geneId       Int
+  traitId      Int
+  relationship GeneTraitRelationship
+
+  gene  Gene  @relation(fields: [geneId], references: [id], onDelete: Cascade)
+  trait Trait @relation(fields: [traitId], references: [id], onDelete: Cascade)
+
+  @@unique([geneId, traitId, relationship])
+}
+
+model GeneColonist {
+  id         Int      @id @default(autoincrement())
+  colonistId Int
+  geneId     Int
+  geneType   GeneType
+
+  colonist Colonist @relation(fields: [colonistId], references: [id], onDelete: Cascade)
+  gene     Gene     @relation(fields: [geneId], references: [id], onDelete: Cascade)
+
+  @@unique([colonistId, geneId, geneType])
+  @@index([colonistId])
+  @@index([geneId])
+}
+
+model GenePreset {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String? @db.Text
+
+  version Int @default(1)
+
+  genes     GenePresetEntry[]
+  colonists Colonist[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GenePresetEntry {
+  id       Int      @id @default(autoincrement())
+  presetId Int
+  geneId   Int
+  geneType GeneType
+
+  preset GenePreset @relation(fields: [presetId], references: [id], onDelete: Cascade)
+  gene   Gene       @relation(fields: [geneId], references: [id], onDelete: Cascade)
+
+  @@unique([presetId, geneId, geneType])
 }

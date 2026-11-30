@@ -6,9 +6,9 @@ import {
     type CSSVariablesResolver,
 } from "@mantine/core";
 
+
 const theme = createTheme({
     primaryColor: "mesa",
-
     colors: {
         mesa: [
             "#fff3e6",
@@ -22,11 +22,23 @@ const theme = createTheme({
             "#87451f",
             "#633117",
         ],
+        kisa: [
+            "#F8F0F4",
+            "#F1E1E9",
+            "#E5C9D7",
+            "#D6AFC3",
+            "#C797AF",
+            "#B7869F",
+            "#A47791",
+            "#875D74",
+            "#69465A",
+            "#4B3040",
+        ],
     },
-
     primaryShade: 6,
     defaultRadius: "md",
 });
+
 
 const resolver: CSSVariablesResolver = (theme) => ({
     variables: {},

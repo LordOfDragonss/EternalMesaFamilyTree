@@ -7,7 +7,7 @@ import {
     Title,
     Tooltip,
 } from "@mantine/core";
-import { Pencil, Plus, HeartHandshake, Mars, Venus } from "lucide-react";
+import { Pencil, Plus, HeartHandshake, Mars, Venus, Dna } from "lucide-react";
 
 import { prisma } from "@/lib/prisma";
 import DeleteButton from "@/app/components/DeleteButton";
@@ -407,7 +407,18 @@ export default async function ColonistsPage({
                             <HeartHandshake size={20} />
                         </ActionIcon>
                     </Tooltip>
-
+                    <Tooltip label="Gene Preset Library">
+                        <ActionIcon
+                            component="a"
+                            href="/colonists/genepresets"
+                            size="lg"
+                            variant="filled"
+                            color="mesa"
+                            aria-label="Gene Preset Library"
+                        >
+                            <Dna size={20} />
+                        </ActionIcon>
+                    </Tooltip>
                     <Tooltip label="Add colonist">
                         <ActionIcon
                             component="a"
@@ -480,8 +491,8 @@ export default async function ColonistsPage({
                                         borderRadius: "50%",
                                         backgroundColor: "#161616",
                                         border: `2px solid ${colonist.gender === "Male"
-                                                ? "#6CA6FF"
-                                                : "#E6A0D0"
+                                            ? "#6CA6FF"
+                                            : "#E6A0D0"
                                             }`,
                                         boxSizing: "border-box",
                                     }}

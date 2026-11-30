@@ -21,6 +21,8 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import GeneInfoTooltip from "../[id]/genes/GeneInfoTooltip";
 import GeneIcon from "../[id]/genes/GeneIcon";
+import GeneStatistics from "../[id]/genes/GeneStatistics";
+
 import {
     ArrowLeft,
     Plus,
@@ -195,6 +197,14 @@ export default function GenePresetEditor({
         sourceFilters,
         categoryFilters,
     ]);
+    const selectedGenesForStats = [
+        ...endogenes,
+        ...xenogenes,
+    ]
+        .map((geneId) =>
+            availableGenes.find((gene) => gene.id === geneId)
+        )
+        .filter((gene): gene is Gene => Boolean(gene));
 
     function removeGene(geneId: number, type: GeneType) {
         if (type === "ENDOGENE") {
@@ -480,7 +490,10 @@ export default function GenePresetEditor({
                         />
                     </Stack>
                 </Card>
-
+                {/* Combined gene statistics */}
+                <GeneStatistics
+                    genes={selectedGenesForStats}
+                />
                 <Card
                     padding="md"
                     radius="md"

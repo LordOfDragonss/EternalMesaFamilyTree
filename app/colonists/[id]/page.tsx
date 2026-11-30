@@ -107,6 +107,11 @@ export default async function ColonistPage({
                     id: true,
                 },
             },
+            colonistGenes: {
+                select: {
+                    geneType: true,
+                },
+            },
 
             storyAssociations: {
                 where: {
@@ -692,6 +697,76 @@ export default async function ColonistPage({
                             fw={500}
                         >
                             View all skills
+                        </Text>
+                    </Stack>
+                </Card>
+                {/* Genes */}
+                <Card
+                    shadow="sm"
+                    padding="xl"
+                    radius="md"
+                    withBorder
+                    bg="#161616"
+                    style={{ borderColor: "#292929" }}
+                >
+                    <Stack gap="md">
+                        <div>
+                            <Title order={3}>Genes</Title>
+
+                            <Text c="dimmed" size="sm" mt={2}>
+                                This colonist's genetic makeup.
+                            </Text>
+                        </div>
+
+                        {colonist.geneIdentityName && (
+                            <div>
+                                <Text size="sm" c="dimmed">
+                                    Genetic identity
+                                </Text>
+
+                                <Text fw={500}>
+                                    {colonist.geneIdentityName}
+                                </Text>
+                            </div>
+                        )}
+
+                        <Group grow>
+                            <div>
+                                <Text size="sm" c="dimmed">
+                                    Endogenes
+                                </Text>
+
+                                <Text>
+                                    {
+                                        colonist.colonistGenes.filter(
+                                            (gene) => gene.geneType === "ENDOGENE"
+                                        ).length
+                                    }
+                                </Text>
+                            </div>
+
+                            <div>
+                                <Text size="sm" c="dimmed">
+                                    Xenogenes
+                                </Text>
+
+                                <Text>
+                                    {
+                                        colonist.colonistGenes.filter(
+                                            (gene) => gene.geneType === "XENOGENE"
+                                        ).length
+                                    }
+                                </Text>
+                            </div>
+                        </Group>
+
+                        <Text
+                            component="a"
+                            href={`/colonists/${colonist.id}/genes`}
+                            c="mesa"
+                            fw={500}
+                        >
+                            View genes
                         </Text>
                     </Stack>
                 </Card>

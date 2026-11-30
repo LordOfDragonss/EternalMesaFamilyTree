@@ -38,6 +38,7 @@ import {
 import GenesEditor from "./GenesEditor";
 import GeneInfoTooltip from "./GeneInfoTooltip";
 import GeneIcon from "./GeneIcon";
+import GeneStatistics from "./GeneStatistics";
 
 type GeneType = "ENDOGENE" | "XENOGENE";
 
@@ -685,6 +686,10 @@ export default function GenesCard({
                     </Stack>
                 </Stack>
             </Card>
+            {/* Combined gene statistics */}
+            <GeneStatistics
+                genes={genes.map((entry) => entry.gene)}
+            />
 
             {/* Apply preset modal */}
             <Modal
@@ -1348,5 +1353,6 @@ function GeneGrid({
                 );
             })}
         </SimpleGrid>
+
     );
 }

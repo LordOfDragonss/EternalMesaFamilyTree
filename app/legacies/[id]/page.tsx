@@ -14,6 +14,7 @@ import {
 import { ArrowLeft, Pencil, Plus } from "lucide-react";
 import LegacyNotableColonists from "@/app/components/LegacyNotableColonists";
 import LegacyCollapsibleCard from "./LegacyCollapsibleCard";
+import LegacyGenes from "./LegacyGenes";
 
 export default async function LegacyPage({
     params,
@@ -70,12 +71,43 @@ export default async function LegacyPage({
                     },
                 },
             },
+            genes: {
+                include: {
+                    geneTraits: {
+                        include: {
+                            trait: true,
+                        },
+                    },
+                },
+                orderBy: {
+                    name: "asc",
+                },
+            },
         },
     });
 
     if (!legacy) {
         return <h1>Legacy not found</h1>;
     }
+    const availableGenes = await prisma.gene.findMany({
+        include: {
+            legacy: {
+                select: {
+                    id: true,
+                    name: true,
+                    color: true,
+                },
+            },
+            geneTraits: {
+                include: {
+                    trait: true,
+                },
+            },
+        },
+        orderBy: {
+            name: "asc",
+        },
+    });
 
     /*
      * Colonists who do not currently belong to a legacy.
@@ -318,7 +350,20 @@ export default async function LegacyPage({
                     </Stack>
                 </Card>
 
-
+                {/* Representative Genes */}
+                <LegacyCollapsibleCard
+                    title="Representative Genes"
+                    count={legacy.genes.length}
+                    value="genes"
+                    legacyColor={legacyColor}
+                >
+                    <LegacyGenes
+                        legacyId={legacy.id}
+                        legacyColor={legacyColor}
+                        genes={legacy.genes}
+                        availableGenes={availableGenes}
+                    />
+                </LegacyCollapsibleCard>
 
                 {/* Members */}
                 <LegacyCollapsibleCard
@@ -480,7 +525,7 @@ export default async function LegacyPage({
                         )}
                     </Stack>
                 </LegacyCollapsibleCard>
-                
+
             </Stack>
         </main>
     );

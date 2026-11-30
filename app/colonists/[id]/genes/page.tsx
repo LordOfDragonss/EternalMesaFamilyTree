@@ -33,6 +33,13 @@ export default async function ColonistGenesPage({
                                     trait: true,
                                 },
                             },
+                            legacy: {
+                                select: {
+                                    id: true,
+                                    name: true,
+                                    color: true,
+                                },
+                            },
                         },
                     },
                 },
@@ -55,6 +62,13 @@ export default async function ColonistGenesPage({
                 geneTraits: {
                     include: {
                         trait: true,
+                    },
+                },
+                legacy: {
+                    select: {
+                        id: true,
+                        name: true,
+                        color: true,
                     },
                 },
             },

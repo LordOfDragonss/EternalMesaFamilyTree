@@ -45,6 +45,13 @@ export default async function EditGenePresetPage({
                     trait: true,
                 },
             },
+            legacy: {
+                select: {
+                    id: true,
+                    name: true,
+                    color: true,
+                },
+            },
         },
         orderBy: {
             name: "asc",

@@ -32,11 +32,13 @@ type Gene = {
 type GeneInfoTooltipProps = {
     gene: Gene;
     children: ReactNode;
+    accentColor?: string;
 };
 
 export default function GeneInfoTooltip({
     gene,
     children,
+    accentColor,
 }: GeneInfoTooltipProps) {
     const forcedTraits = gene.geneTraits.filter(
         (entry) => entry.relationship === "FORCED"
@@ -50,7 +52,7 @@ export default function GeneInfoTooltip({
         <Tooltip
             label={
                 <Stack gap="xs">
-                    <Title order={5} c="kisa">
+                    <Title order={5} c={accentColor ?? "kisa"}>
                         {gene.name}
                     </Title>
 

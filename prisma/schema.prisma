@@ -130,7 +130,7 @@ model Colonist {
   geneIdentityName  String?
   genePresetId      Int?
   genePresetVersion Int?
-  genePreset GenePreset? @relation(fields: [genePresetId],references: [id],onDelete: SetNull)
+  genePreset        GenePreset? @relation(fields: [genePresetId], references: [id], onDelete: SetNull)
 
   locations      Location[]
   bedAssignments DoubleBedAssignment[]
@@ -178,6 +178,7 @@ model Legacy {
   locations Location[]
 
   storyAssociations StoryLegacy[]
+  genes             Gene[]
 }
 
 model LegacyNotableColonist {
@@ -771,7 +772,7 @@ model Gene {
   source   String
   category String?
 
-  iconURL String?
+  iconURL   String?
   iconColor String?
 
   metabolism  Int @default(0)
@@ -782,6 +783,9 @@ model Gene {
   geneTraits     GeneTrait[]
   colonistTraits ColonistTrait[]
   presetEntries  GenePresetEntry[]
+
+  legacyId Int?
+  legacy   Legacy? @relation(fields: [legacyId], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

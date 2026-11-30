@@ -23,7 +23,6 @@ import GeneInfoTooltip from "../[id]/genes/GeneInfoTooltip";
 import GeneIcon from "../[id]/genes/GeneIcon";
 import {
     ArrowLeft,
-    Dna,
     Plus,
     Check,
     X,
@@ -43,6 +42,11 @@ type Gene = {
     metabolism: number;
     complexity: number;
     architeCost: number;
+    legacy: {
+        id: number;
+        name: string;
+        color: string | null;
+    } | null;
     geneTraits: {
         id: number;
         relationship: "FORCED" | "SUPPRESSED";
@@ -80,6 +84,14 @@ type GenePresetEditorProps = {
     preset?: GenePreset;
     initialData?: InitialPresetData;
 };
+
+function getGeneTileColor(gene: Gene) {
+    return gene.legacy?.color ?? "#A0A0A0";
+}
+
+function getGeneTooltipColor(gene: Gene) {
+    return gene.legacy?.color ?? "#A47791";
+}
 
 export default function GenePresetEditor({
     mode,
@@ -314,14 +326,18 @@ export default function GenePresetEditor({
                         spacing="xs"
                     >
                         {selectedGenes.map((gene) => (
-                            <GeneInfoTooltip key={gene.id} gene={gene}>
+                            <GeneInfoTooltip
+                                key={gene.id}
+                                gene={gene}
+                                accentColor={getGeneTooltipColor(gene)}
+                            >
                                 <Card
                                     padding="xs"
                                     radius="md"
                                     withBorder
                                     bg="#29232A"
                                     style={{
-                                        borderColor: "#875D74",
+                                        borderColor: getGeneTileColor(gene),
                                         cursor: "pointer",
                                     }}
                                     onClick={() => removeGene(gene.id, type)}
@@ -334,9 +350,18 @@ export default function GenePresetEditor({
                                             size={40}
                                             fallbackColor="#D6AFC3"
                                         />
-                                        <Text size="xs" ta="center" lineClamp={2}>
+
+                                        <Text
+                                            size="xs"
+                                            ta="center"
+                                            lineClamp={2}
+                                            style={{
+                                                color: getGeneTileColor(gene),
+                                            }}
+                                        >
                                             {gene.name}
                                         </Text>
+
                                         <X size={12} color="#C797AF" />
                                     </Stack>
                                 </Card>
@@ -510,16 +535,18 @@ export default function GenePresetEditor({
                                         selectedIds.includes(gene.id);
 
                                     return (
-                                        <GeneInfoTooltip key={gene.id} gene={gene}>
+                                        <GeneInfoTooltip
+                                            key={gene.id}
+                                            gene={gene}
+                                            accentColor={getGeneTooltipColor(gene)}
+                                        >
                                             <Card
                                                 padding="xs"
                                                 radius="md"
                                                 withBorder
                                                 bg={isSelected ? "#382D36" : "#242424"}
                                                 style={{
-                                                    borderColor: isSelected
-                                                        ? "#A47791"
-                                                        : "#383838",
+                                                    borderColor: getGeneTileColor(gene),
                                                     cursor: "pointer",
                                                     transition:
                                                         "background-color 120ms ease, border-color 120ms ease",
@@ -534,9 +561,18 @@ export default function GenePresetEditor({
                                                         size={40}
                                                         fallbackColor={isSelected ? "#D6AFC3" : "#C797AF"}
                                                     />
-                                                    <Text size="xs" ta="center" lineClamp={2}>
+
+                                                    <Text
+                                                        size="xs"
+                                                        ta="center"
+                                                        lineClamp={2}
+                                                        style={{
+                                                            color: getGeneTileColor(gene),
+                                                        }}
+                                                    >
                                                         {gene.name}
                                                     </Text>
+
                                                     {isSelected ? (
                                                         <Check size={14} color="#D6AFC3" />
                                                     ) : (

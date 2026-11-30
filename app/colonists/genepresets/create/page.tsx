@@ -15,13 +15,13 @@ export default async function CreateGenePresetPage({
 
     let initialData:
         | {
-              name: string;
-              description: string;
-              genes: {
-                  geneId: number;
-                  geneType: "ENDOGENE" | "XENOGENE";
-              }[];
-          }
+            name: string;
+            description: string;
+            genes: {
+                geneId: number;
+                geneType: "ENDOGENE" | "XENOGENE";
+            }[];
+        }
         | undefined;
 
     if (params.colonistId) {
@@ -43,6 +43,13 @@ export default async function CreateGenePresetPage({
                     select: {
                         geneId: true,
                         geneType: true,
+                    },
+                },
+                legacy: {
+                    select: {
+                        id: true,
+                        name: true,
+                        color: true,
                     },
                 },
             },
@@ -74,6 +81,13 @@ export default async function CreateGenePresetPage({
             geneTraits: {
                 include: {
                     trait: true,
+                },
+            },
+            legacy: {
+                select: {
+                    id: true,
+                    name: true,
+                    color: true,
                 },
             },
         },

@@ -22,7 +22,6 @@ import { useRouter } from "next/navigation";
 import GeneInfoTooltip from "./GeneInfoTooltip";
 import GeneIcon from "./GeneIcon";
 import {
-    Dna,
     Plus,
     Check,
     X,
@@ -42,6 +41,11 @@ type Gene = {
     metabolism: number;
     complexity: number;
     architeCost: number;
+    legacy: {
+        id: number;
+        name: string;
+        color: string | null;
+    } | null;
     geneTraits: {
         id: number;
         relationship: "FORCED" | "SUPPRESSED";
@@ -58,17 +62,7 @@ type GeneAssignment = {
     colonistId: number;
     geneId: number;
     geneType: GeneType;
-    gene: Gene & {
-        geneTraits: {
-            id: number;
-            relationship: "FORCED" | "SUPPRESSED";
-            trait: {
-                id: number;
-                name: string | null;
-                defName: string;
-            };
-        }[];
-    };
+    gene: Gene;
 };
 
 type GenesEditorProps = {
@@ -78,6 +72,14 @@ type GenesEditorProps = {
     availableGenes: Gene[];
     onClose?: () => void;
 };
+
+function getGeneTileColor(gene: Gene) {
+    return gene.legacy?.color ?? "#A0A0A0";
+}
+
+function getGeneTooltipColor(gene: Gene) {
+    return gene.legacy?.color ?? "#A47791";
+}
 
 export default function GenesEditor({
     colonistId,
@@ -285,6 +287,7 @@ export default function GenesEditor({
                             <GeneInfoTooltip
                                 key={gene.id}
                                 gene={gene}
+                                accentColor={getGeneTooltipColor(gene)}
                             >
                                 <Card
                                     padding="xs"
@@ -292,7 +295,7 @@ export default function GenesEditor({
                                     withBorder
                                     bg="#29232A"
                                     style={{
-                                        borderColor: "#875D74",
+                                        borderColor: getGeneTileColor(gene),
                                         cursor: "pointer",
                                     }}
                                     onClick={() =>
@@ -315,6 +318,9 @@ export default function GenesEditor({
                                             size="xs"
                                             ta="center"
                                             lineClamp={2}
+                                            style={{
+                                                color: getGeneTileColor(gene),
+                                            }}
                                         >
                                             {gene.name}
                                         </Text>
@@ -346,7 +352,6 @@ export default function GenesEditor({
             }}
         >
             <Stack gap="lg">
-                {/* Header */}
                 <Group justify="space-between">
                     <div>
                         <Title order={3}>
@@ -373,7 +378,6 @@ export default function GenesEditor({
                     )}
                 </Group>
 
-                {/* Currently selected genes */}
                 <Card
                     padding="md"
                     radius="md"
@@ -403,7 +407,6 @@ export default function GenesEditor({
                     </Stack>
                 </Card>
 
-                {/* Gene catalogue */}
                 <Card
                     padding="md"
                     radius="md"
@@ -452,6 +455,7 @@ export default function GenesEditor({
                             Showing {filteredGenes.length} of{" "}
                             {availableGenes.length} genes
                         </Text>
+
                         <ScrollArea
                             h={420}
                             offsetScrollbars
@@ -473,6 +477,7 @@ export default function GenesEditor({
                                         <GeneInfoTooltip
                                             key={gene.id}
                                             gene={gene}
+                                            accentColor={getGeneTooltipColor(gene)}
                                         >
                                             <Card
                                                 padding="xs"
@@ -484,10 +489,7 @@ export default function GenesEditor({
                                                         : "#242424"
                                                 }
                                                 style={{
-                                                    borderColor:
-                                                        isSelected
-                                                            ? "#A47791"
-                                                            : "#383838",
+                                                    borderColor: getGeneTileColor(gene),
                                                     cursor: "pointer",
                                                     transition:
                                                         "background-color 120ms ease, border-color 120ms ease",
@@ -516,6 +518,9 @@ export default function GenesEditor({
                                                         size="xs"
                                                         ta="center"
                                                         lineClamp={2}
+                                                        style={{
+                                                            color: getGeneTileColor(gene),
+                                                        }}
                                                     >
                                                         {gene.name}
                                                     </Text>
@@ -541,7 +546,6 @@ export default function GenesEditor({
                     </Stack>
                 </Card>
 
-                {/* Sticky footer */}
                 <Box
                     style={{
                         position: "sticky",

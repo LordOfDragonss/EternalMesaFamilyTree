@@ -20,7 +20,7 @@ export const genes: SeedGeneDefinition[] = [
     // Core — Hair
     {
         defName: "Hair_SnowWhite",
-        name: "Snow white Hair",
+        name: "Snow white hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -33,7 +33,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_InkBlack",
-        name: "Ink black Hair",
+        name: "Ink black hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -46,7 +46,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_Gray",
-        name: "Gray Hair",
+        name: "Gray hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -59,7 +59,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_DarkBlack",
-        name: "Dark black Hair",
+        name: "Dark black hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -72,7 +72,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_MidBlack",
-        name: "Mid black Hair",
+        name: "Mid black hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -85,7 +85,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_DarkReddish",
-        name: "Dark reddish Hair",
+        name: "Dark reddish hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -98,7 +98,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_DarkSaturatedReddish",
-        name: "Dark saturated reddish Hair",
+        name: "Dark saturated reddish hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -111,7 +111,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_DarkBrown",
-        name: "Dark brown Hair",
+        name: "Dark brown hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -124,7 +124,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_ReddishBrown",
-        name: "Reddish brown Hair",
+        name: "Reddish brown hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -137,7 +137,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_SandyBlonde",
-        name: "Sandy blonde Hair",
+        name: "Sandy blonde hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -150,7 +150,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_Blonde",
-        name: "Blonde Hair",
+        name: "Blonde hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -163,7 +163,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_Pink",
-        name: "Pink Hair",
+        name: "Pink hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -176,7 +176,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_LightPurple",
-        name: "Light purple Hair",
+        name: "Light purple hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -189,7 +189,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_LightBlue",
-        name: "Light blue Hair",
+        name: "Light blue hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -202,7 +202,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_LightTeal",
-        name: "Light teal Hair",
+        name: "Light teal hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -215,7 +215,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_LightGreen",
-        name: "Light green Hair",
+        name: "Light green hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -228,7 +228,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_LightOrange",
-        name: "Light orange Hair",
+        name: "Light orange hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -241,7 +241,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_BrightRed",
-        name: "Bright red Hair",
+        name: "Bright red hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Cosmetic_Hair",
@@ -376,7 +376,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Body ===
     {
         defName: "Body_Fat",
-        name: "fat body",
+        name: "Fat body",
         description: "Carriers can have fat bodies. A person can have more than one body type gene; one body type will be chosen among those that are allowed.",
         source: "Biotech",
         category: "Cosmetic_Body",
@@ -388,7 +388,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Body_Thin",
-        name: "thin body",
+        name: "Thin body",
         description: "Carriers can have thin bodies. A person can have more than one body type gene; one body type will be chosen among those that are allowed.",
         source: "Biotech",
         category: "Cosmetic_Body",
@@ -400,7 +400,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Body_Hulk",
-        name: "hulk body",
+        name: "Hulk body",
         description: "Carriers can have large bodies. A person can have more than one body type gene; one body type will be chosen among those that are allowed.",
         source: "Biotech",
         category: "Cosmetic_Body",
@@ -412,7 +412,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Body_Standard",
-        name: "standard body",
+        name: "Standard body",
         description: "Carriers can have average-shaped bodies. A person can have more than one body type gene; one body type will be chosen among those that are allowed.",
         source: "Biotech",
         category: "Cosmetic_Body",
@@ -426,7 +426,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Ears ===
     {
         defName: "Ears_Human",
-        name: "human ears",
+        name: "Human ears",
         description: "Carriers of this gene have regular human ears.",
         source: "Biotech",
         category: "Cosmetic",
@@ -438,7 +438,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Ears_Pig",
-        name: "pig ears",
+        name: "Pig ears",
         description: "Carriers of this gene will grow pointed pig-like ears.",
         source: "Biotech",
         category: "Cosmetic",
@@ -450,7 +450,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Ears_Floppy",
-        name: "floppy ears",
+        name: "Floppy ears",
         description: "Carriers of this gene grow long, floppy hound-like ears.",
         source: "Biotech",
         category: "Cosmetic",
@@ -462,7 +462,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Ears_Cat",
-        name: "cat ears",
+        name: "Cat ears",
         description: "Carriers of this gene have cat-like ears.",
         source: "Biotech",
         category: "Cosmetic",
@@ -474,7 +474,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Ears_Pointed",
-        name: "pointed ears",
+        name: "Pointed ears",
         description: "Carriers of this gene have pointed ears.",
         source: "Biotech",
         category: "Cosmetic",
@@ -488,7 +488,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Nose ===
     {
         defName: "Nose_Human",
-        name: "human nose",
+        name: "Human nose",
         description: "Carriers of this gene have regular human noses.",
         source: "Biotech",
         category: "Cosmetic",
@@ -500,7 +500,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Nose_Pig",
-        name: "pig nose",
+        name: "Pig nose",
         description: "Carriers of this gene have pig-like snouts.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -514,7 +514,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Jaw ===
     {
         defName: "Jaw_Baseline",
-        name: "human jaw",
+        name: "Human jaw",
         description: "Carriers of this gene have regularly-shaped jaws.",
         source: "Biotech",
         category: "Cosmetic",
@@ -526,7 +526,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Jaw_Heavy",
-        name: "heavy jaw",
+        name: "Heavy jaw",
         description: "Carriers of this gene have large jaws.",
         source: "Biotech",
         category: "Cosmetic",
@@ -538,7 +538,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Head_Gaunt",
-        name: "gaunt head",
+        name: "Gaunt head",
         description: "Carriers of this gene have a pinched, gaunt appearance in their face and head.",
         source: "Biotech",
         category: "Cosmetic",
@@ -552,7 +552,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Hands ===
     {
         defName: "Hands_Human",
-        name: "human hands",
+        name: "Human hands",
         description: "Carriers of this gene have regular human hands.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -564,7 +564,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hands_Pig",
-        name: "trotter hands",
+        name: "Trotter hands",
         description: "Carriers of this gene have hands that partially resemble pig trotters. This reduces their ability to manipulate objects.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -576,7 +576,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "ElongatedFingers",
-        name: "elongated fingers",
+        name: "Elongated fingers",
         description: "Long, delicate fingers improve the carrier's manipulation capacity. This aids with many tasks, especially crafting and construction.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -590,7 +590,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Headbone ===
     {
         defName: "Headbone_Human",
-        name: "human headbone",
+        name: "Human headbone",
         description: "Carriers of this gene have regular human skulls.",
         source: "Biotech",
         category: "Cosmetic",
@@ -602,7 +602,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Headbone_MiniHorns",
-        name: "mini-horns",
+        name: "Mini-horns",
         description: "Carriers of this gene grow two small horns protruding from the forehead.",
         source: "Biotech",
         category: "Cosmetic",
@@ -614,7 +614,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Headbone_CenterHorn",
-        name: "center-horn",
+        name: "Center-horn",
         description: "Carriers of this gene grow a single horn protruding from the center of the forehead.",
         source: "Biotech",
         category: "Cosmetic",
@@ -628,7 +628,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Voice ===
     {
         defName: "Voice_Human",
-        name: "human voice",
+        name: "Human voice",
         description: "Carriers of this gene have regular human vocal cords.",
         source: "Biotech",
         category: "Cosmetic",
@@ -640,7 +640,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "VoicePig",
-        name: "pig voice",
+        name: "Pig voice",
         description: "Carriers have a squealing voice like that of a pig.",
         source: "Biotech",
         category: "Cosmetic",
@@ -652,7 +652,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "VoiceRoar",
-        name: "roar voice",
+        name: "Roar voice",
         description: "Carriers have an animal-like roaring voice.",
         source: "Biotech",
         category: "Cosmetic",
@@ -666,7 +666,7 @@ export const genes: SeedGeneDefinition[] = [
     // === Biotech: Abilities ===
     {
         defName: "FireSpew",
-        name: "fire spew",
+        name: "Fire spew",
         description: "Carriers are able to spew flammable bile generated by a special organ in their neck. The bile sticks to anything in a small area and can ignite people, objects, and the ground.",
         source: "Biotech",
         category: "Ability",
@@ -678,7 +678,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "FoamSpray",
-        name: "foam spray",
+        name: "Foam spray",
         description: "Carriers grow glands in the neck that generate and store a fire-retardant foam. They can spew this foam over an area to extinguish fires.",
         source: "Biotech",
         category: "Ability",
@@ -690,7 +690,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "LongjumpLegs",
-        name: "longjump legs",
+        name: "Longjump legs",
         description: "Carriers have special hemogen-powered muscle fibers in their legs which allow them to jump great distances.",
         source: "Biotech",
         category: "Hemogen",
@@ -702,7 +702,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "AnimalWarcall",
-        name: "animal warcall",
+        name: "Animal warcall",
         description: "Carriers of this gene can perform an animal warcall, using a powerful bellow and psychic connection to call an animal to fight for them.",
         source: "Biotech",
         category: "Ability",
@@ -714,7 +714,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Bloodfeeder",
-        name: "bloodfeeder",
+        name: "Bloodfeeder",
         description: "Carriers of this gene have small retractable fangs and an organ on the roof of the mouth which can extract hemogen from fresh warm blood. They can bite an unresisting person, suck the blood, and gain hemogen directly.",
         source: "Biotech",
         category: "Hemogen",
@@ -726,7 +726,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Coagulate",
-        name: "coagulate",
+        name: "Coagulate",
         description: "Carriers of this gene have special glands on their hands and wrists, as well as a unique salivary compound that they can use to rapidly tend wounds.",
         source: "Biotech",
         category: "Hemogen",
@@ -738,7 +738,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "XenogermReimplanter",
-        name: "gene implanter",
+        name: "Gene implanter",
         description: "Carriers of this gene can implant a copy of their xenogerm into another person through a somewhat gross-looking injector organ. Their own genetic material will then regrow very slowly. If they implant while their genes are regrowing, they will die. Germline genes will be unaffected.",
         source: "Biotech",
         category: "Archite",
@@ -750,7 +750,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "PiercingSpine",
-        name: "piercing spine",
+        name: "Piercing spine",
         description: "Carriers grow an opening in their upper chest along with a quiver of keratin spines. Using a hemogen-powered chemical reaction, they can fire these spines at high speed at nearby targets with surprising accuracy.",
         source: "Biotech",
         category: "Hemogen",
@@ -762,7 +762,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "AcidSpray",
-        name: "acid spray",
+        name: "Acid spray",
         description: "Carriers grow glands in the neck that generate and store a sticky acid substance, along with acid-tolerant tissues in the mouth. They can spew this acid over an area, where it will stick to enemies and burn them.",
         source: "Biotech",
         category: "Ability",
@@ -778,7 +778,7 @@ export const genes: SeedGeneDefinition[] = [
     // Hair restrictions
     {
         defName: "Hair_BaldOnly",
-        name: "no hair",
+        name: "No hair",
         description: "Carriers of this gene grow no hair on the head.",
         source: "Biotech",
         category: "Cosmetic",
@@ -790,7 +790,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_ShortOnly",
-        name: "short-haired",
+        name: "Short-haired",
         description: "Carriers of this gene can only grow short hair.",
         source: "Biotech",
         category: "Cosmetic",
@@ -802,7 +802,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_LongOnly",
-        name: "long-haired",
+        name: "Long-haired",
         description: "Carriers of this gene grow hair on the head very quickly.",
         source: "Biotech",
         category: "Cosmetic",
@@ -814,7 +814,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_Grayless",
-        name: "grayless hair",
+        name: "Grayless hair",
         description: "Carriers of this gene keep their natural hair color as they age.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -828,7 +828,7 @@ export const genes: SeedGeneDefinition[] = [
     // Beard restrictions
     {
         defName: "Beard_BushyOnly",
-        name: "only bushy beards",
+        name: "Only bushy beards",
         description: "Male carriers of this gene experience rapid beard growth and are uncomfortable cutting their beards.",
         source: "Biotech",
         category: "Cosmetic",
@@ -840,7 +840,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Beard_NoBeardOnly",
-        name: "beardless",
+        name: "Beardless",
         description: "Carriers of this gene grow no facial hair.",
         source: "Biotech",
         category: "Cosmetic",
@@ -852,7 +852,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Beard_Always",
-        name: "unisex beards",
+        name: "Unisex beards",
         description: "Carriers of this gene always have thick facial hair, even women.",
         source: "Biotech",
         category: "Cosmetic",
@@ -866,7 +866,7 @@ export const genes: SeedGeneDefinition[] = [
     // Skin color overrides
     {
         defName: "Skin_InkBlack",
-        name: "ink black skin",
+        name: "Ink black skin",
         description: "Carriers of this gene produce a pigment that turns their skin a pale black color almost as dark as ink.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -879,7 +879,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_SlateGray",
-        name: "slate gray skin",
+        name: "Slate gray skin",
         description: "Carriers of this gene produce a pigment that turns their skin slate gray.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -892,7 +892,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_LightGray",
-        name: "light gray skin",
+        name: "Light gray skin",
         description: "Carriers of this produce a light-gray pigment in their skin.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -905,7 +905,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_SheerWhite",
-        name: "sheer white skin",
+        name: "Sheer white skin",
         description: "Carriers of this gene have sheer white skin, unlike natural skin tones, due to a special engineered reflective cell covering.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -918,7 +918,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_Blue",
-        name: "blue skin",
+        name: "Blue skin",
         description: "Carriers of this gene produce a pigment that turns their skin a blue color.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -931,7 +931,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_Purple",
-        name: "purple skin",
+        name: "Purple skin",
         description: "Carriers of this gene produce a pigment that gives their skin a purple color.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -944,7 +944,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_PaleRed",
-        name: "pale red skin",
+        name: "Pale red skin",
         description: "Carriers of this gene produce a pigment that turns their skin a moderate red color.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -957,7 +957,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_DeepRed",
-        name: "deep red skin",
+        name: "Deep red skin",
         description: "Carriers of this gene produce a deep-red pigment that gives their skin an almost bloody appearance.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -970,7 +970,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_PaleYellow",
-        name: "pale yellow skin",
+        name: "Pale yellow skin",
         description: "Carriers of this gene produce a pigment that turns their skin a grayish yellow color.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -983,7 +983,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_DeepYellow",
-        name: "deep yellow skin",
+        name: "Deep yellow skin",
         description: "Carriers of this gene produce a pigment that gives their skin a deep yellow color.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -996,7 +996,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_Orange",
-        name: "orange skin",
+        name: "Orange skin",
         description: "Carriers of this gene produce a pigment that gives their skin an orange color.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -1009,7 +1009,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Skin_Green",
-        name: "green skin",
+        name: "Green skin",
         description: "Carriers of this gene produce a pigment that gives their skin a green color.",
         source: "Biotech",
         category: "Cosmetic_Skin",
@@ -1024,7 +1024,7 @@ export const genes: SeedGeneDefinition[] = [
     // Fur
     {
         defName: "Furskin",
-        name: "furskin",
+        name: "Furskin",
         description: "Carriers of this gene grow thick fur all over their body, which protects them from cold temperatures.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -1038,7 +1038,7 @@ export const genes: SeedGeneDefinition[] = [
     // Eyes
     {
         defName: "Eyes_Red",
-        name: "red eyes",
+        name: "Red eyes",
         description: "Carriers of this gene have deeply red-pigmented eyes.",
         source: "Biotech",
         category: "Cosmetic",
@@ -1050,7 +1050,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Eyes_Gray",
-        name: "gray eyes",
+        name: "Gray eyes",
         description: "Carriers of this gene have pale white-gray eyes.",
         source: "Biotech",
         category: "Cosmetic",
@@ -1064,7 +1064,7 @@ export const genes: SeedGeneDefinition[] = [
     // Brows
     {
         defName: "Brow_Heavy",
-        name: "heavy brow",
+        name: "Heavy brow",
         description: "Carriers of this gene have a prominent brow.",
         source: "Biotech",
         category: "Cosmetic",
@@ -1078,7 +1078,7 @@ export const genes: SeedGeneDefinition[] = [
     // Tails
     {
         defName: "Tail_Furry",
-        name: "furry tail",
+        name: "Furry tail",
         description: "Carriers of this gene grow a fluffy tail which partially protects them from cold temperatures.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -1090,7 +1090,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Tail_Smooth",
-        name: "smooth tail",
+        name: "Smooth tail",
         description: "Carriers of this gene grow a slender tail that can act as a dexterous fifth limb.",
         source: "Biotech",
         category: "Miscellaneous",
@@ -1104,7 +1104,7 @@ export const genes: SeedGeneDefinition[] = [
     // Facial overlays
     {
         defName: "FacialRidges",
-        name: "facial ridges",
+        name: "Facial ridges",
         description: "Carriers of this gene grow raised ridges of skin on their face.",
         source: "Biotech",
         category: "Cosmetic",
@@ -1119,7 +1119,7 @@ export const genes: SeedGeneDefinition[] = [
     // Wound healing rate
     {
         defName: "WoundHealing_Slow",
-        name: "slow wound healing",
+        name: "Slow wound healing",
         description: "Carriers of this gene heal from wounds half as fast as normal.",
         source: "Biotech",
         category: "Healing",
@@ -1131,7 +1131,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "WoundHealing_Fast",
-        name: "fast wound healing",
+        name: "Fast wound healing",
         description: "Carriers of this gene heal from wounds twice as fast as normal.",
         source: "Biotech",
         category: "Healing",
@@ -1143,7 +1143,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "WoundHealing_SuperFast",
-        name: "superfast wound healing",
+        name: "Superfast wound healing",
         description: "Carriers of this gene heal from wounds four times as fast as normal.",
         source: "Biotech",
         category: "Healing",
@@ -1157,7 +1157,7 @@ export const genes: SeedGeneDefinition[] = [
     // Immunity
     {
         defName: "Immunity_Weak",
-        name: "weak immunity",
+        name: "Weak immunity",
         description: "Carriers of this gene gain immunity to diseases more slowly than normal. They may die from infections that others would survive.",
         source: "Biotech",
         category: "Healing",
@@ -1169,7 +1169,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Immunity_Strong",
-        name: "strong immunity",
+        name: "Strong immunity",
         description: "Carriers of this gene gain immunity to diseases faster than normal.",
         source: "Biotech",
         category: "Healing",
@@ -1181,7 +1181,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Immunity_SuperStrong",
-        name: "super immunity",
+        name: "Super immunity",
         description: "Carriers of this gene gain immunity to diseases considerably faster than normal.",
         source: "Biotech",
         category: "Healing",
@@ -1195,7 +1195,7 @@ export const genes: SeedGeneDefinition[] = [
     // Antitoxic lungs
     {
         defName: "ToxicEnvironmentResistance_Partial",
-        name: "partial antitoxic lungs",
+        name: "Partial antitoxic lungs",
         description: "Carriers of this gene are resistant to environmental toxins. They get less toxic buildup from tox gas, polluted terrain, and toxic fallout, but are still vulnerable to direct attacks with venom or injected poison. Additionally, they build up rot stink exposure slower.",
         source: "Biotech",
         category: "ResistanceAndWeakness",
@@ -1207,7 +1207,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "ToxicEnvironmentResistance_Total",
-        name: "total antitoxic lungs",
+        name: "Total antitoxic lungs",
         description: "Carriers of this gene are immune to environmental toxins, but not from direct toxic attacks. They get no toxic buildup from tox gas, polluted terrain, or toxic fallout, and they are not bothered by acidic smog. They are still vulnerable to direct attacks like venom and injected poison. Additionally, they are immune to rot stink exposure.",
         source: "Biotech",
         category: "ResistanceAndWeakness",
@@ -1221,7 +1221,7 @@ export const genes: SeedGeneDefinition[] = [
     // Fertility
     {
         defName: "Sterile",
-        name: "sterile",
+        name: "Sterile",
         description: "Carriers of this gene cannot reproduce by natural means.",
         source: "Biotech",
         category: "Reproduction",
@@ -1233,7 +1233,7 @@ export const genes: SeedGeneDefinition[] = [
     },
     {
         defName: "Fertile",
-        name: "fertile",
+        name: "Fertile",
         description: "Carriers of this gene have a higher chance of becoming pregnant or impregnating others.",
         source: "Biotech",
         category: "Reproduction",
@@ -1247,7 +1247,7 @@ export const genes: SeedGeneDefinition[] = [
     // Superclotting
     {
         defName: "Superclotting",
-        name: "superclotting",
+        name: "Superclotting",
         description: "Carriers of this gene have extra-power coagulating factors in their blood, and will stop bleeding very quickly when wounded.",
         source: "Biotech",
         category: "Healing",

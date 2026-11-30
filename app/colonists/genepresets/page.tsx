@@ -11,7 +11,6 @@ import {
     Tooltip,
 } from "@mantine/core";
 import { Dna, Plus, ArrowLeft, Pencil } from "lucide-react";
-import GeneIcon from "../GeneIcon";
 
 import { prisma } from "@/lib/prisma";
 import GenePresetActions from "./GenePresetActions";

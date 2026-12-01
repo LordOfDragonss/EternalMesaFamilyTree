@@ -108,8 +108,15 @@ export default async function ColonistPage({
                 },
             },
             colonistGenes: {
-                select: {
-                    geneType: true,
+                where: { isActive: true },
+                include: {
+                    gene: {
+                        include: {
+                            geneTraits: {
+                                include: { trait: true },
+                            },
+                        },
+                    },
                 },
             },
 
@@ -626,6 +633,7 @@ export default async function ColonistPage({
                     }}
                     legacyColor={colonist.legacy?.color ?? null}
                     initialTraits={colonist.colonistTraits}
+                    colonistGenes={colonist.colonistGenes}
                     traits={traits}
                 />
 

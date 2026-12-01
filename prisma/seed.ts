@@ -185,12 +185,28 @@ function getGeneIconURL(gene: SeedGene): string {
         }
     }
 
-    // Unique genes: use the original RimWorld icon asset filename.
+    // Shared hair and skin color override icons.
+    // These always use the Biotech folder, regardless of gene source.
+    if (
+        gene.iconURL === "UI/Icons/Genes/Gene_HairColor" ||
+        gene.iconURL === "UI/Icons/Genes/Gene_SkinColorOverride"
+    ) {
+        const filename = gene.iconURL.split("/").pop();
+
+        return `genes/biotech/${filename}.png`;
+    }
+
+    // Unique genes: use the original icon asset filename.
     if (gene.iconURL) {
         const filename = gene.iconURL.split("/").pop();
 
         if (filename) {
-            return `genes/biotech/${filename}.png`;
+            const directory =
+                gene.source === "Alpha Genes"
+                    ? "genes/alphaGenes"
+                    : "genes/biotech";
+
+            return `${directory}/${filename}.png`;
         }
     }
 

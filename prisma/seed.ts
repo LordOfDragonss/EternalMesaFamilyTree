@@ -198,13 +198,24 @@ function getGeneIconURL(gene: SeedGene): string {
 
     // Unique genes: use the original icon asset filename.
     if (gene.iconURL) {
-        const filename = gene.iconURL.split("/").pop();
+        const filename = gene.iconURL
+            .split("/")
+            .pop()
+            ?.replace(/\s+/g, "");
 
         if (filename) {
+            const directories: Record<string, string> = {
+                "Alpha Genes": "genes/alphaGenes",
+                "Altered Carbon 2: ReSleeved": "genes/alteredCarbon",
+                "Archotech Genetics": "genes/archotechGenetics",
+                "Glowing eyes genes": "genes/glowingEyes",
+                "Vanilla Races Expanded - Android": "genes/vreAndroid",
+                "Vanilla Races Expanded - Archon": "genes/vreArchon",
+                "Vanilla Races Expanded - Hussar": "genes/vreHussar",
+            };
+
             const directory =
-                gene.source === "Alpha Genes"
-                    ? "genes/alphaGenes"
-                    : "genes/biotech";
+                directories[gene.source] ?? "genes/biotech";
 
             return `${directory}/${filename}.png`;
         }

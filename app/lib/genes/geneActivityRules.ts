@@ -119,6 +119,10 @@ export const incompatibleGeneGroups = [
         "Eyes_Gray",
     ],
     [
+        "RS_Tentacle_Limbs",
+        "RS_Tentacle_Whip",
+    ],
+    [
         "Sterile",
         "Fertile",
         "AG_ReducedFertile",
@@ -253,6 +257,55 @@ export const incompatibleGeneGroups = [
     [
         "AG_FeraliskEyes",
         "AG_NearBlindness",
+    ],
+    [
+        "AG_GreaterToughspikes",
+        "AG_GreaterFleshWhip",
+        "AG_TwitchingToughspikes",
+        "AG_TwitchingTrispikes",
+        "AG_TwitchingFingerspike",
+    ],
+    [
+        "AG_FleshSpitter",
+        "AG_FleshBulb",
+        "AG_FleshSack",
+    ],
+    [
+        "AG_WorkerDroidHead",
+        "AG_ServantDroidHead",
+        "AG_KillerDroidHead",
+        "AG_HalfSyntheticHead",
+    ],
+    [
+        "AG_RoboticBodyPlastic",
+        "AG_RoboticBodySkeletal",
+    ],
+    [
+        "AG_LightLED",
+        "AG_LightLEDRed",
+    ],
+    [
+        "AG_GenelineCosmetic_MothAntennae",
+        "AG_GenelineCosmetic_InsectoidAntennae",
+        "AG_GenelineCosmetic_BeeAntennae",
+        "AG_GenelineCosmetic_WaspAntennae",
+        "AG_GenelineCosmetic_FormicAntennae",
+    ],
+    [
+        "AG_GenelineCosmetic_YellowEyes",
+        "AG_GenelineCosmetic_CompoundEyes",
+    ],
+    [
+        "AG_GenelineCosmetic_PincerMandibles",
+        "AG_GenelineCosmetic_BeetleMandibles",
+        "AG_GenelineCosmetic_BeeMandibles",
+        "AG_GenelineCosmetic_InsectMandibles",
+    ],
+    [
+        "AG_GenelineCosmetic_MothWings",
+        "AG_GenelineCosmetic_BumbledroneWings",
+        "AG_GenelineCosmetic_WaspWings",
+        "AG_GenelineCosmetic_DrainerWings",
     ],
 
     // VRE - Archon

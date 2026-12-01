@@ -811,7 +811,7 @@ model GeneColonist {
   colonistId Int
   geneId     Int
   geneType   GeneType
-  isActive Boolean @default(true)
+  isActive   Boolean  @default(true)
 
   colonist Colonist @relation(fields: [colonistId], references: [id], onDelete: Cascade)
   gene     Gene     @relation(fields: [geneId], references: [id], onDelete: Cascade)

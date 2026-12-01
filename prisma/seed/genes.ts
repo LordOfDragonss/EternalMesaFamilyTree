@@ -108,7 +108,7 @@ export const coreGenes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_DarkSaturatedReddish",
-        name: "Dark saturated reddish hair",
+        name: "Dark brown hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Hair Color",
@@ -121,7 +121,7 @@ export const coreGenes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_DarkBrown",
-        name: "Dark brown hair",
+        name: "Brown hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Hair Color",
@@ -238,7 +238,7 @@ export const coreGenes: SeedGeneDefinition[] = [
     },
     {
         defName: "Hair_LightOrange",
-        name: "Light orange hair",
+        name: "Orange hair",
         description: "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
         source: "Core",
         category: "Hair Color",

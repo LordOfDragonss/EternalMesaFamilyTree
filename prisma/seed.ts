@@ -209,6 +209,7 @@ function getGeneIconURL(gene: SeedGene): string {
                 "Altered Carbon 2: ReSleeved": "genes/alteredCarbon",
                 "Archotech Genetics": "genes/archotechGenetics",
                 "Glowing eyes genes": "genes/glowingEyes",
+                "ReSplice: Core": "genes/reSpliceCore",
                 "Vanilla Races Expanded - Android": "genes/vreAndroid",
                 "Vanilla Races Expanded - Archon": "genes/vreArchon",
                 "Vanilla Races Expanded - Hussar": "genes/vreHussar",

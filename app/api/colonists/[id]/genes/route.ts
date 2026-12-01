@@ -1,6 +1,46 @@
 
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import {
+    exclusiveGeneCategories,
+    incompatibleGeneGroups,
+} from "@/app/lib/genes/geneActivityRules";
+
+type GeneAssignmentInput =
+    | number
+    | {
+          geneId: number;
+          isActive?: boolean;
+      };
+
+type GeneAssignment = {
+    colonistId: number;
+    geneId: number;
+    geneType: "ENDOGENE" | "XENOGENE";
+    isActive: boolean;
+};
+
+function isValidAssignment(
+    value: unknown
+): value is GeneAssignmentInput {
+    if (typeof value === "number") {
+        return Number.isInteger(value) && value > 0;
+    }
+
+    if (typeof value !== "object" || value === null) {
+        return false;
+    }
+
+    const assignment = value as Record<string, unknown>;
+
+    return (
+        typeof assignment.geneId === "number" &&
+        Number.isInteger(assignment.geneId) &&
+        assignment.geneId > 0 &&
+        (assignment.isActive === undefined ||
+            typeof assignment.isActive === "boolean")
+    );
+}
 
 export async function POST(
     request: Request,
@@ -23,18 +63,8 @@ export async function POST(
         if (
             !Array.isArray(endogenes) ||
             !Array.isArray(xenogenes) ||
-            !endogenes.every(
-                (geneId: unknown) =>
-                    typeof geneId === "number" &&
-                    Number.isInteger(geneId) &&
-                    geneId > 0
-            ) ||
-            !xenogenes.every(
-                (geneId: unknown) =>
-                    typeof geneId === "number" &&
-                    Number.isInteger(geneId) &&
-                    geneId > 0
-            )
+            !endogenes.every(isValidAssignment) ||
+            !xenogenes.every(isValidAssignment)
         ) {
             return NextResponse.json(
                 { error: "Invalid gene assignments." },
@@ -43,12 +73,8 @@ export async function POST(
         }
 
         const colonist = await prisma.colonist.findUnique({
-            where: {
-                id: colonistId,
-            },
-            select: {
-                id: true,
-            },
+            where: { id: colonistId },
+            select: { id: true },
         });
 
         if (!colonist) {
@@ -58,24 +84,51 @@ export async function POST(
             );
         }
 
-        const uniqueEndogenes = [...new Set(endogenes)];
-        const uniqueXenogenes = [...new Set(xenogenes)];
+        function normalizeAssignments(
+            entries: GeneAssignmentInput[],
+            geneType: "ENDOGENE" | "XENOGENE"
+        ) {
+            const uniqueEntries = new Map<number, boolean>();
+
+            for (const entry of entries) {
+                const geneId =
+                    typeof entry === "number" ? entry : entry.geneId;
+
+                const isActive =
+                    typeof entry === "number"
+                        ? true
+                        : entry.isActive ?? true;
+
+                uniqueEntries.set(geneId, isActive);
+            }
+
+            return Array.from(uniqueEntries.entries()).map(
+                ([geneId, isActive]) => ({
+                    colonistId,
+                    geneId,
+                    geneType,
+                    isActive,
+                })
+            );
+        }
+
+        const assignments: GeneAssignment[] = [
+            ...normalizeAssignments(endogenes, "ENDOGENE"),
+            ...normalizeAssignments(xenogenes, "XENOGENE"),
+        ];
 
         const allGeneIds = [
-            ...new Set([
-                ...uniqueEndogenes,
-                ...uniqueXenogenes,
-            ]),
+            ...new Set(assignments.map((entry) => entry.geneId)),
         ];
 
         const existingGenes = await prisma.gene.findMany({
             where: {
-                id: {
-                    in: allGeneIds,
-                },
+                id: { in: allGeneIds },
             },
             select: {
                 id: true,
+                category: true,
+                defName: true,
             },
         });
 
@@ -86,25 +139,70 @@ export async function POST(
             );
         }
 
-        await prisma.$transaction(async (tx) => {
-            await tx.geneColonist.deleteMany({
-                where: {
-                    colonistId,
-                },
+        const geneCategories = new Map(
+            existingGenes.map((gene) => [gene.id, gene.category])
+        );
+
+        const geneDefNames = new Map(
+            existingGenes.map((gene) => [gene.id, gene.defName])
+        );
+
+        // Enforce exclusivity for designated categories.
+        for (const category of exclusiveGeneCategories) {
+            const categoryAssignments = assignments.filter(
+                (entry) =>
+                    geneCategories.get(entry.geneId) === category
+            );
+
+            const activeGeneIds = [
+                ...new Set(
+                    categoryAssignments
+                        .filter((entry) => entry.isActive)
+                        .map((entry) => entry.geneId)
+                ),
+            ];
+
+            if (activeGeneIds.length > 1) {
+                const activeGeneId =
+                    activeGeneIds[activeGeneIds.length - 1];
+
+                for (const entry of categoryAssignments) {
+                    entry.isActive = entry.geneId === activeGeneId;
+                }
+            }
+        }
+
+        // Enforce incompatibility between specific gene groups.
+        for (const group of incompatibleGeneGroups) {
+            const groupAssignments = assignments.filter((entry) => {
+                const defName = geneDefNames.get(entry.geneId);
+                return defName !== undefined && group.includes(defName);
             });
 
-            const assignments = [
-                ...uniqueEndogenes.map((geneId) => ({
-                    colonistId,
-                    geneId,
-                    geneType: "ENDOGENE" as const,
-                })),
-                ...uniqueXenogenes.map((geneId) => ({
-                    colonistId,
-                    geneId,
-                    geneType: "XENOGENE" as const,
-                })),
+            const activeDefNames = [
+                ...new Set(
+                    groupAssignments
+                        .filter((entry) => entry.isActive)
+                        .map((entry) => geneDefNames.get(entry.geneId)!)
+                ),
             ];
+
+            if (activeDefNames.length > 1) {
+                // The last active gene in the submitted order takes precedence.
+                const activeDefName =
+                    activeDefNames[activeDefNames.length - 1];
+
+                for (const entry of groupAssignments) {
+                    entry.isActive =
+                        geneDefNames.get(entry.geneId) === activeDefName;
+                }
+            }
+        }
+
+        await prisma.$transaction(async (tx) => {
+            await tx.geneColonist.deleteMany({
+                where: { colonistId },
+            });
 
             if (assignments.length > 0) {
                 await tx.geneColonist.createMany({

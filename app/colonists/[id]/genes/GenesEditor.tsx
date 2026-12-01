@@ -6,7 +6,6 @@ import {
     Button,
     Box,
     Card,
-    Divider,
     Group,
     MultiSelect,
     SimpleGrid,
@@ -26,7 +25,13 @@ import {
     Plus,
     Check,
     X,
+    Eye,
+    EyeOff,
 } from "lucide-react";
+import {
+    exclusiveGeneCategories,
+    incompatibleGeneGroups,
+} from "@/app/lib/genes/geneActivityRules";
 
 type GeneType = "ENDOGENE" | "XENOGENE";
 
@@ -59,17 +64,21 @@ type Gene = {
 };
 
 type GeneAssignment = {
-    id: number;
-    colonistId: number;
     geneId: number;
-    geneType: GeneType;
-    gene: Gene;
+    isActive: boolean;
 };
 
-type GenesEditorProps = {
+type GeneEditorProps = {
     mode: "edit";
     colonistId: number;
-    genes: GeneAssignment[];
+    genes: {
+        id: number;
+        colonistId: number;
+        geneId: number;
+        geneType: GeneType;
+        isActive: boolean;
+        gene: Gene;
+    }[];
     availableGenes: Gene[];
     onClose?: () => void;
 };
@@ -81,25 +90,118 @@ function getGeneTileColor(gene: Gene) {
 function getGeneTooltipColor(gene: Gene) {
     return gene.legacy?.color ?? "#A47791";
 }
+function getInitialAssignments(
+    genes: {
+        geneId: number;
+        geneType: GeneType;
+        isActive: boolean;
+    }[],
+    availableGenes: Gene[],
+    type: GeneType
+): GeneAssignment[] {
+    const assignments = genes.map((entry) => ({
+        geneId: entry.geneId,
+        geneType: entry.geneType,
+        isActive: entry.isActive,
+    }));
+
+    for (const category of exclusiveGeneCategories) {
+        const categoryAssignments = assignments.filter((assignment) => {
+            const gene = availableGenes.find(
+                (entry) => entry.id === assignment.geneId
+            );
+
+            return gene?.category === category;
+        });
+
+        if (categoryAssignments.length <= 1) continue;
+
+        const currentlyActive = categoryAssignments.filter(
+            (assignment) => assignment.isActive
+        );
+
+        // Preserve the existing choice if exactly one is active.
+        // Otherwise, choose the first assignment as the active one.
+        const chosen =
+            currentlyActive.length === 1
+                ? currentlyActive[0]
+                : categoryAssignments[0];
+
+        for (const assignment of categoryAssignments) {
+            assignment.isActive = assignment === chosen;
+        }
+    }
+    // Enforce mutually incompatible gene groups.
+    for (const group of incompatibleGeneGroups) {
+        const groupAssignments = assignments.filter((assignment) => {
+            const gene = availableGenes.find(
+                (entry) => entry.id === assignment.geneId
+            );
+
+            return gene !== undefined && group.includes(gene.defName);
+        });
+
+        const assignedDefNames = [
+            ...new Set(
+                groupAssignments.map((assignment) => {
+                    const gene = availableGenes.find(
+                        (entry) => entry.id === assignment.geneId
+                    );
+
+                    return gene!.defName;
+                })
+            ),
+        ];
+
+        if (assignedDefNames.length <= 1) continue;
+
+        const activeDefNames = [
+            ...new Set(
+                groupAssignments
+                    .filter((assignment) => assignment.isActive)
+                    .map((assignment) => {
+                        const gene = availableGenes.find(
+                            (entry) => entry.id === assignment.geneId
+                        );
+
+                        return gene!.defName;
+                    })
+            ),
+        ];
+
+        const chosenDefName =
+            activeDefNames.length === 1
+                ? activeDefNames[0]
+                : activeDefNames[0] ?? assignedDefNames[0];
+
+        for (const assignment of groupAssignments) {
+            const gene = availableGenes.find(
+                (entry) => entry.id === assignment.geneId
+            );
+
+            assignment.isActive =
+                gene?.defName === chosenDefName;
+        }
+    }
+    return assignments
+        .filter((assignment) => assignment.geneType === type)
+        .map(({ geneId, isActive }) => ({ geneId, isActive }));
+}
 
 export default function GenesEditor({
     colonistId,
     genes,
     availableGenes,
     onClose,
-}: GenesEditorProps) {
+}: GeneEditorProps) {
     const router = useRouter();
 
-    const [endogenes, setEndogenes] = useState<number[]>(
-        genes
-            .filter((entry) => entry.geneType === "ENDOGENE")
-            .map((entry) => entry.geneId)
+    const [endogenes, setEndogenes] = useState<GeneAssignment[]>(
+        () => getInitialAssignments(genes, availableGenes, "ENDOGENE")
     );
 
-    const [xenogenes, setXenogenes] = useState<number[]>(
-        genes
-            .filter((entry) => entry.geneType === "XENOGENE")
-            .map((entry) => entry.geneId)
+    const [xenogenes, setXenogenes] = useState<GeneAssignment[]>(
+        () => getInitialAssignments(genes, availableGenes, "XENOGENE")
     );
 
     const [geneType, setGeneType] =
@@ -112,10 +214,14 @@ export default function GenesEditor({
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const selectedIds =
+    const selectedAssignments =
         geneType === "ENDOGENE"
             ? endogenes
             : xenogenes;
+
+    const selectedIds = selectedAssignments.map(
+        (assignment) => assignment.geneId
+    );
 
     const categories = useMemo(
         () =>
@@ -172,43 +278,191 @@ export default function GenesEditor({
         sourceFilters,
         categoryFilters,
     ]);
+
     const selectedGenesForStats = [
         ...endogenes,
         ...xenogenes,
     ]
-        .map((geneId) =>
-            availableGenes.find((gene) => gene.id === geneId)
+        .map((assignment) =>
+            availableGenes.find(
+                (gene) => gene.id === assignment.geneId
+            )
         )
         .filter((gene): gene is Gene => Boolean(gene));
 
-    function removeGene(
-        geneId: number,
-        type: GeneType
-    ) {
+    function removeGene(geneId: number, type: GeneType) {
         if (type === "ENDOGENE") {
             setEndogenes((current) =>
-                current.filter((id) => id !== geneId)
+                current.filter(
+                    (assignment) => assignment.geneId !== geneId
+                )
             );
         } else {
             setXenogenes((current) =>
-                current.filter((id) => id !== geneId)
+                current.filter(
+                    (assignment) => assignment.geneId !== geneId
+                )
             );
         }
     }
 
-    function toggleGene(geneId: number) {
-        if (geneType === "ENDOGENE") {
+    function addGene(geneId: number, type: GeneType) {
+        const gene = availableGenes.find(
+            (entry) => entry.id === geneId
+        );
+
+        if (!gene) return;
+
+        const isExclusiveCategory =
+            gene.category !== null &&
+            exclusiveGeneCategories.includes(gene.category);
+
+        const incompatibleGroup = incompatibleGeneGroups.find(
+            (group) => group.includes(gene.defName)
+        );
+
+        const hasActiveIncompatibleGene = incompatibleGroup
+            ? [...endogenes, ...xenogenes].some((assignment) => {
+                if (!assignment.isActive || assignment.geneId === geneId) {
+                    return false;
+                }
+
+                const assignedGene = availableGenes.find(
+                    (entry) => entry.id === assignment.geneId
+                );
+
+                return (
+                    assignedGene !== undefined &&
+                    incompatibleGroup.includes(assignedGene.defName)
+                );
+            })
+            : false;
+
+        const newAssignment = {
+            geneId,
+            isActive:
+                !isExclusiveCategory && !hasActiveIncompatibleGene,
+        };
+
+        if (type === "ENDOGENE") {
             setEndogenes((current) =>
-                current.includes(geneId)
-                    ? current.filter((id) => id !== geneId)
-                    : [...current, geneId]
+                current.some(
+                    (assignment) => assignment.geneId === geneId
+                )
+                    ? current
+                    : [...current, newAssignment]
             );
         } else {
             setXenogenes((current) =>
-                current.includes(geneId)
-                    ? current.filter((id) => id !== geneId)
-                    : [...current, geneId]
+                current.some(
+                    (assignment) => assignment.geneId === geneId
+                )
+                    ? current
+                    : [...current, newAssignment]
             );
+        }
+    }
+    function toggleGene(geneId: number) {
+        if (selectedIds.includes(geneId)) {
+            removeGene(geneId, geneType);
+        } else {
+            addGene(geneId, geneType);
+        }
+    }
+
+    function setGeneActive(
+        geneId: number,
+        type: GeneType,
+        isActive: boolean
+    ) {
+        const gene = availableGenes.find(
+            (entry) => entry.id === geneId
+        );
+
+        if (!gene) return;
+
+        const isExclusiveCategory =
+            gene.category !== null &&
+            exclusiveGeneCategories.includes(gene.category);
+
+        const incompatibleGroup = incompatibleGeneGroups.find(
+            (group) => group.includes(gene.defName)
+        );
+
+        if (isActive && isExclusiveCategory) {
+            setEndogenes((current) =>
+                current.map((assignment) => {
+                    const otherGene = availableGenes.find(
+                        (entry) => entry.id === assignment.geneId
+                    );
+
+                    if (
+                        assignment.geneId !== geneId &&
+                        otherGene?.category === gene.category
+                    ) {
+                        return { ...assignment, isActive: false };
+                    }
+
+                    return assignment;
+                })
+            );
+
+            setXenogenes((current) =>
+                current.map((assignment) => {
+                    const otherGene = availableGenes.find(
+                        (entry) => entry.id === assignment.geneId
+                    );
+
+                    if (
+                        assignment.geneId !== geneId &&
+                        otherGene?.category === gene.category
+                    ) {
+                        return { ...assignment, isActive: false };
+                    }
+
+                    return assignment;
+                })
+            );
+        }
+
+        // Suppress other genes in the same incompatible group.
+        if (isActive && incompatibleGroup) {
+            const suppressIncompatible = (
+                current: GeneAssignment[]
+            ) =>
+                current.map((assignment) => {
+                    const otherGene = availableGenes.find(
+                        (entry) => entry.id === assignment.geneId
+                    );
+
+                    if (
+                        otherGene &&
+                        otherGene.defName !== gene.defName &&
+                        incompatibleGroup.includes(otherGene.defName)
+                    ) {
+                        return { ...assignment, isActive: false };
+                    }
+
+                    return assignment;
+                });
+
+            setEndogenes(suppressIncompatible);
+            setXenogenes(suppressIncompatible);
+        }
+
+        const updateAssignments = (
+            current: GeneAssignment[]
+        ) =>
+            current.map((assignment) =>
+                assignment.geneId === geneId
+                    ? { ...assignment, isActive }
+                    : assignment
+            );
+
+        if (type === "ENDOGENE") {
+            setEndogenes(updateAssignments);
+        } else {
+            setXenogenes(updateAssignments);
         }
     }
 
@@ -252,17 +506,34 @@ export default function GenesEditor({
     }
 
     function SelectedGeneGrid({
-        geneIds,
+        assignments,
         type,
     }: {
-        geneIds: number[];
+        assignments: GeneAssignment[];
         type: GeneType;
     }) {
-        const selectedGenes = geneIds
-            .map((geneId) =>
-                availableGenes.find((gene) => gene.id === geneId)
+        const selectedGenes = assignments
+            .map((assignment) => ({
+                assignment,
+                gene: availableGenes.find(
+                    (gene) => gene.id === assignment.geneId
+                ),
+            }))
+            .filter(
+                (
+                    entry
+                ): entry is {
+                    assignment: GeneAssignment;
+                    gene: Gene;
+                } => Boolean(entry.gene)
             )
-            .filter((gene): gene is Gene => Boolean(gene));
+            .sort((a, b) => {
+                if (a.assignment.isActive !== b.assignment.isActive) {
+                    return a.assignment.isActive ? -1 : 1;
+                }
+
+                return a.gene.name.localeCompare(b.gene.name);
+            });
 
         return (
             <Stack gap="xs">
@@ -274,7 +545,7 @@ export default function GenesEditor({
                     </Text>
 
                     <Text size="xs" c="dimmed">
-                        {geneIds.length}
+                        {assignments.length}
                     </Text>
                 </Group>
 
@@ -292,9 +563,9 @@ export default function GenesEditor({
                         }}
                         spacing="xs"
                     >
-                        {selectedGenes.map((gene) => (
+                        {selectedGenes.map(({ gene, assignment }) => (
                             <GeneInfoTooltip
-                                key={gene.id}
+                                key={`${type}-${gene.id}`}
                                 gene={gene}
                                 accentColor={getGeneTooltipColor(gene)}
                             >
@@ -306,15 +577,54 @@ export default function GenesEditor({
                                     style={{
                                         borderColor: getGeneTileColor(gene),
                                         cursor: "pointer",
+                                        opacity: assignment.isActive ? 1 : 0.4,
+                                        position: "relative",
+                                        transition: "opacity 120ms ease",
                                     }}
                                     onClick={() =>
                                         removeGene(gene.id, type)
                                     }
                                 >
-                                    <Stack
-                                        align="center"
-                                        gap={4}
+                                    <Tooltip
+                                        label={
+                                            assignment.isActive
+                                                ? "Suppress gene"
+                                                : "Activate gene"
+                                        }
                                     >
+                                        <ActionIcon
+                                            size="sm"
+                                            variant="subtle"
+                                            color="kisa"
+                                            aria-label={
+                                                assignment.isActive
+                                                    ? "Suppress gene"
+                                                    : "Activate gene"
+                                            }
+                                            style={{
+                                                position: "absolute",
+                                                top: 3,
+                                                right: 3,
+                                                zIndex: 2,
+                                            }}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+                                                setGeneActive(
+                                                    gene.id,
+                                                    type,
+                                                    !assignment.isActive
+                                                );
+                                            }}
+                                        >
+                                            {assignment.isActive ? (
+                                                <Eye size={14} />
+                                            ) : (
+                                                <EyeOff size={14} />
+                                            )}
+                                        </ActionIcon>
+                                    </Tooltip>
+
+                                    <Stack align="center" gap={4}>
                                         <GeneIcon
                                             iconURL={gene.iconURL}
                                             iconColor={gene.iconColor}
@@ -333,6 +643,20 @@ export default function GenesEditor({
                                         >
                                             {gene.name}
                                         </Text>
+
+                                        {assignment.isActive ? (
+                                            <Check
+                                                size={12}
+                                                color="#C797AF"
+                                            />
+                                        ) : (
+                                            <Text
+                                                size="10px"
+                                                c="dimmed"
+                                            >
+                                                Suppressed
+                                            </Text>
+                                        )}
 
                                         <X
                                             size={12}
@@ -399,7 +723,8 @@ export default function GenesEditor({
                     <Stack gap="sm">
                         <Group justify="space-between">
                             <Title order={4}>
-                                Selected {geneType === "ENDOGENE"
+                                Selected{" "}
+                                {geneType === "ENDOGENE"
                                     ? "Endogenes"
                                     : "Xenogenes"}
                             </Title>
@@ -410,15 +735,16 @@ export default function GenesEditor({
                         </Group>
 
                         <SelectedGeneGrid
-                            geneIds={selectedIds}
+                            assignments={selectedAssignments}
                             type={geneType}
                         />
                     </Stack>
                 </Card>
-                {/* Combined gene statistics */}
+
                 <GeneStatistics
                     genes={selectedGenesForStats}
                 />
+
                 <Card
                     padding="md"
                     radius="md"

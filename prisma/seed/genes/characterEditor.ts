@@ -7,7 +7,7 @@ export const characterEditor: SeedGeneDefinition[] = [
         name: `Body size ${size}`,
         description: `Changes the pawn's size by ${size * 10 - 100}%.`,
         source: "Character Editor",
-        category: "Special",
+        category: "Special Body Size",
         iconURL: "",
         metabolism: 0,
         complexity: 1,

@@ -603,7 +603,7 @@ export const coreGenes: SeedGeneDefinition[] = [
         name: "Human headbone",
         description: "Carriers of this gene have regular human skulls.",
         source: "Biotech",
-        category: "Cosmetic",
+        category: "Cosmetic Horns",
         iconURL: "UI/Icons/Genes/Gene_HeadboneHuman",
         metabolism: 0,
         complexity: 0,

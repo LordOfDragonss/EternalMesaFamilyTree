@@ -75,6 +75,7 @@ type GeneAssignment = {
     colonistId: number;
     geneId: number;
     geneType: GeneType;
+    isActive: boolean;
     gene: Gene;
 };
 
@@ -688,7 +689,9 @@ export default function GenesCard({
             </Card>
             {/* Combined gene statistics */}
             <GeneStatistics
-                genes={genes.map((entry) => entry.gene)}
+                genes={genes
+                    .filter((entry) => entry.isActive)
+                    .map((entry) => entry.gene)}
             />
 
             {/* Apply preset modal */}
@@ -1280,6 +1283,7 @@ function GeneChangeSection({
     );
 }
 
+
 function GeneGrid({
     genes,
 }: {
@@ -1293,6 +1297,14 @@ function GeneGrid({
         );
     }
 
+    const sortedGenes = [...genes].sort((a, b) => {
+        if (a.isActive !== b.isActive) {
+            return a.isActive ? -1 : 1;
+        }
+
+        return a.gene.name.localeCompare(b.gene.name);
+    });
+
     return (
         <SimpleGrid
             cols={{
@@ -1303,56 +1315,68 @@ function GeneGrid({
             }}
             spacing="sm"
         >
-            {genes.map((entry) => {
-                const accentColor = entry.gene.legacy?.color ?? "#A0A0A0";
+            {sortedGenes.map((entry) => {
                 const tileColor = entry.gene.legacy?.color ?? "#A0A0A0";
                 const tooltipColor = entry.gene.legacy?.color ?? "#A47791";
 
                 return (
-                    <GeneInfoTooltip
-                        key={entry.id}
-                        gene={entry.gene}
-                        accentColor={tooltipColor}
-                    >
-                        <Box
-                            style={{
-                                minHeight: 116,
-                                borderRadius: 8,
-                                background: "#242424",
-                                border: `1px solid ${tileColor}99`,
-                                display: "flex",
-                                flexDirection: "column",
-                                alignItems: "center",
-                                justifyContent: "flex-start",
-                                gap: 8,
-                                padding: "10px 6px",
-                            }}
+                    <Stack key={entry.id} gap={4}>
+                        <GeneInfoTooltip
+                            gene={entry.gene}
+                            accentColor={tooltipColor}
                         >
-                            <GeneIcon
-                                iconURL={entry.gene.iconURL}
-                                iconColor={entry.gene.iconColor}
-                                name={entry.gene.name}
-                                size={40}
-                            />
-
-                            <Text
-                                size="xs"
-                                ta="center"
-                                lineClamp={2}
+                            <Box
                                 style={{
-                                    width: "100%",
-                                    overflowWrap: "anywhere",
-                                    lineHeight: 1.3,
-                                    color: accentColor,
+                                    minHeight: 116,
+                                    borderRadius: 8,
+                                    background: "#242424",
+                                    border: `1px solid ${tileColor}99`,
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    justifyContent: "flex-start",
+                                    gap: 8,
+                                    padding: "10px 6px",
+                                    opacity: entry.isActive ? 1 : 0.35,
                                 }}
                             >
-                                {entry.gene.name}
-                            </Text>
-                        </Box>
-                    </GeneInfoTooltip>
+                                <GeneIcon
+                                    iconURL={entry.gene.iconURL}
+                                    iconColor={entry.gene.iconColor}
+                                    name={entry.gene.name}
+                                    size={40}
+                                />
+
+                                <Text
+                                    size="xs"
+                                    ta="center"
+                                    lineClamp={2}
+                                    style={{
+                                        width: "100%",
+                                        overflowWrap: "anywhere",
+                                        lineHeight: 1.3,
+                                        color: tileColor,
+                                    }}
+                                >
+                                    {entry.gene.name}
+                                </Text>
+                            </Box>
+                        </GeneInfoTooltip>
+
+                        {!entry.isActive && (
+                            <Badge
+                                size="xs"
+                                variant="light"
+                                color="gray"
+                                fullWidth
+                            >
+                                Suppressed
+                            </Badge>
+                        )}
+                    </Stack>
                 );
             })}
         </SimpleGrid>
-
     );
 }
+

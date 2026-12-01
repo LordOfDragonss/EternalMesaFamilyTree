@@ -2,8 +2,10 @@
 "use client";
 
 import {
+    Badge,
     Box,
     Divider,
+    Group,
     SimpleGrid,
     Stack,
     Text,
@@ -15,6 +17,8 @@ import type { ReactNode } from "react";
 type Gene = {
     name: string;
     description: string | null;
+    category: string;
+    source: string;
     metabolism: number;
     complexity: number;
     architeCost: number;
@@ -59,6 +63,24 @@ export default function GeneInfoTooltip({
                     <Text size="sm" c="gray.3" style={{ whiteSpace: "normal" }}>
                         {gene.description || "No description available."}
                     </Text>
+                    <Divider color="#383838" />
+                    <Group gap={6}>
+                        <Badge
+                            size="xs"
+                            variant="light"
+                            color={accentColor ?? "kisa"}
+                        >
+                            {gene.category}
+                        </Badge>
+
+                        <Badge
+                            size="xs"
+                            variant="light"
+                            color={accentColor ?? "kisa"}
+                        >
+                            {gene.source}
+                        </Badge>
+                    </Group>
 
                     <Divider color="#383838" />
 

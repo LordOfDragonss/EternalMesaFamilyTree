@@ -4,6 +4,8 @@ import { getColonyDiscoveries } from "./highlights-discoveries";
 
 import { getArchiveHighlightSections } from "./highlights-archive";
 
+import { getGeneDiscoveries } from "./highlights-genes";
+
 const MONTHS = ["Aprimay", "Jugust", "Septober", "Decembary"];
 
 export type HighlightValuePart = {
@@ -819,6 +821,12 @@ export async function getHighlightsData() {
 
                 },
 
+                colonistGenes: {
+                    include: {
+                        gene: true,
+                    },
+                },
+
             },
 
         }),
@@ -860,6 +868,8 @@ export async function getHighlightsData() {
     );
 
     const discoveries = getColonyDiscoveries(colonists);
+
+    const geneDiscoveries = getGeneDiscoveries(colonists);
 
     const biologicalChildren = (colonist: (typeof colonists)[number]) =>
 
@@ -3046,6 +3056,14 @@ export async function getHighlightsData() {
 
             records: discoveries.traitRecords,
 
+        },
+
+        {
+            id: "genes",
+            title: "Genes",
+            description:
+                "The genetic makeup of the colony, its most common and rarest genes, and the genes that are most frequently suppressed.",
+            records: geneDiscoveries.geneRecords,
         },
 
         {

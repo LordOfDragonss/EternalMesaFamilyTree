@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import {
+    ActionIcon,
     Button,
     Card,
     Checkbox,
@@ -18,6 +19,8 @@ import ExpertiseEditor from "../skills/ExpertiseEditor";
 import {
     ColonistIdentityProvider,
 } from "@/app/lib/ColonistIdentityContext";
+import { ArrowBigUpDash } from "lucide-react";
+
 
 export default async function EditColonist({
     params,
@@ -508,439 +511,454 @@ export default async function EditColonist({
             }}
         >
             <ColonistIdentityProvider>
-            <Stack gap="xl">
+                <Stack gap="xl">
 
-                {/* Header */}
-                <div>
-                    <Group
-                        justify="space-between"
-                        align="flex-start"
-                    >
-                        <div>
-                            <Title order={1}>
-                                Edit Colonist
-                            </Title>
-
-                            <Text
-                                c="dimmed"
-                                mt={4}
-                            >
-                                Update{" "}
-                                {colonist.firstName}
-                                's information.
-                            </Text>
-                        </div>
-
-                        <Button
-                            component="a"
-                            href={`/colonists/${colonist.id}`}
-                            variant="subtle"
-                            color="mesa"
+                    {/* Header */}
+                    <div>
+                        <Group
+                            justify="space-between"
+                            align="flex-start"
                         >
-                            Back to Colonist
-                        </Button>
-                    </Group>
-                </div>
+                            <div>
+                                <Title order={1}>
+                                    Edit Colonist
+                                </Title>
 
-                {/* Colonist information form */}
-                <form
-                    action={`/api/colonists/${colonist.id}/edit`}
-                    method="POST"
-                    encType="multipart/form-data"
-                >
-                    <Stack gap="lg">
-
-                        {/* Identity */}
-                        <Card
-                            shadow="sm"
-                            padding="xl"
-                            radius="md"
-                            withBorder
-                            bg="#161616"
-                            style={{
-                                borderColor: "#292929",
-                            }}
-                        >
-                            <Stack gap="md">
-                                <div>
-                                    <Title order={3}>
-                                        Identity
-                                    </Title>
-
-                                    <Text
-                                        c="dimmed"
-                                        size="sm"
-                                        mt={2}
-                                    >
-                                        The colonist's name and basic
-                                        information.
-                                    </Text>
-                                </div>
-
-                                <Group
-                                    align="flex-start"
-                                    wrap="nowrap"
+                                <Text
+                                    c="dimmed"
+                                    mt={4}
                                 >
-                                    <PortraitUpload
-                                        existingImage={
-                                            colonist.imageURL
-                                        }
-                                    />
+                                    Update{" "}
+                                    {colonist.firstName}
+                                    's information.
+                                </Text>
+                            </div>
 
-                                    <Stack
-                                        style={{
-                                            flex: 1,
-                                        }}
-                                        gap="md"
-                                    >
-                                        <Group grow>
-                                            <TextInput
-                                                name="firstName"
-                                                label="First name"
-                                                placeholder="First name"
-                                                defaultValue={
-                                                    colonist.firstName
-                                                }
-                                                required
-                                            />
-
-                                            <TextInput
-                                                name="nickname"
-                                                label="Nickname"
-                                                placeholder="Nickname"
-                                                defaultValue={
-                                                    colonist.nickname ??
-                                                    ""
-                                                }
-                                            />
-
-                                            <TextInput
-                                                name="lastName"
-                                                label="Last name"
-                                                placeholder="Last name"
-                                                defaultValue={
-                                                    colonist.lastName
-                                                }
-                                                required
-                                            />
-                                        </Group>
-
-                                        <Group
-                                            align="flex-end"
-                                            wrap="nowrap"
-                                        >
-                                            <TextInput
-                                                name="title"
-                                                label="Title"
-                                                placeholder="Optional title"
-                                                defaultValue={
-                                                    colonist.title ??
-                                                    ""
-                                                }
-                                                style={{
-                                                    flex: 1,
-                                                }}
-                                            />
-
-                                            <Select
-                                                name="gender"
-                                                label="Gender"
-                                                placeholder="Gender"
-                                                data={[
-                                                    {
-                                                        value: "Male",
-                                                        label: "Male",
-                                                    },
-                                                    {
-                                                        value: "Female",
-                                                        label: "Female",
-                                                    },
-                                                ]}
-                                                defaultValue={
-                                                    colonist.gender
-                                                }
-                                                required
-                                                style={{
-                                                    width: 140,
-                                                }}
-                                            />
-                                        </Group>
-                                    </Stack>
-                                </Group>
-                            </Stack>
-                        </Card>
-
-                        {/* Birth */}
-                        <Card
-                            shadow="sm"
-                            padding="xl"
-                            radius="md"
-                            withBorder
-                            bg="#161616"
-                            style={{
-                                borderColor: "#292929",
-                            }}
-                        >
-                            <Stack gap="md">
-                                <div>
-                                    <Title order={3}>
-                                        Birth
-                                    </Title>
-
-                                    <Text
-                                        c="dimmed"
-                                        size="sm"
-                                        mt={2}
-                                    >
-                                        When the colonist was born.
-                                    </Text>
-                                </div>
-
-                                <Group grow>
-                                    <Select
-                                        name="birthDay"
-                                        label="Day"
-                                        placeholder="Day"
-                                        data={days}
-                                        defaultValue={
-                                            colonist.birthDay?.toString() ??
-                                            null
-                                        }
-                                        clearable
-                                    />
-
-                                    <Select
-                                        name="birthMonth"
-                                        label="Month"
-                                        placeholder="Month"
-                                        data={months}
-                                        defaultValue={
-                                            colonist.birthMonth?.toString() ??
-                                            null
-                                        }
-                                        clearable
-                                    />
-
-                                    <TextInput
-                                        name="birthYear"
-                                        label="Year"
-                                        placeholder="Year"
-                                        type="number"
-                                        defaultValue={
-                                            colonist.birthYear?.toString() ??
-                                            ""
-                                        }
-                                    />
-                                </Group>
-                            </Stack>
-                        </Card>
-
-                        {/* Death */}
-                        <Card
-                            shadow="sm"
-                            padding="xl"
-                            radius="md"
-                            withBorder
-                            bg="#161616"
-                            style={{
-                                borderColor: "#292929",
-                            }}
-                        >
-                            <Stack gap="md">
-                                <div>
-                                    <Title order={3}>
-                                        Death
-                                    </Title>
-
-                                    <Text
-                                        c="dimmed"
-                                        size="sm"
-                                        mt={2}
-                                    >
-                                        Enter a death date if known, or mark the colonist as dead if
-                                        their date of death is unknown.
-                                    </Text>
-                                </div>
-
-                                <Checkbox
-                                    name="deathDateUnknown"
-                                    label="Death date unknown"
-                                    description="The colonist is deceased, but their date of death is not recorded."
-                                    defaultChecked={
-                                        colonist.isDead &&
-                                        colonist.deathYear === null &&
-                                        colonist.deathMonth === null &&
-                                        colonist.deathDay === null
-                                    }
-                                />
-
-                                <Group grow>
-                                    <Select
-                                        name="deathDay"
-                                        label="Day"
-                                        placeholder="Day"
-                                        data={days}
-                                        defaultValue={
-                                            colonist.deathDay?.toString() ?? null
-                                        }
-                                        clearable
-                                    />
-
-                                    <Select
-                                        name="deathMonth"
-                                        label="Month"
-                                        placeholder="Month"
-                                        data={months}
-                                        defaultValue={
-                                            colonist.deathMonth?.toString() ?? null
-                                        }
-                                        clearable
-                                    />
-
-                                    <TextInput
-                                        name="deathYear"
-                                        label="Year"
-                                        placeholder="Year"
-                                        type="number"
-                                        defaultValue={
-                                            colonist.deathYear?.toString() ?? ""
-                                        }
-                                    />
-                                </Group>
-                            </Stack>
-                        </Card>
-
-                        {/* Legacy */}
-                        <Card
-                            shadow="sm"
-                            padding="xl"
-                            radius="md"
-                            withBorder
-                            bg="#161616"
-                            style={{
-                                borderColor: "#292929",
-                            }}
-                        >
-                            <Stack gap="md">
-                                <div>
-                                    <Title order={3}>
-                                        Legacy
-                                    </Title>
-
-                                    <Text
-                                        c="dimmed"
-                                        size="sm"
-                                        mt={2}
-                                    >
-                                        Associate this colonist with a family
-                                        line.
-                                    </Text>
-                                </div>
-
-                                <LegacySelector
-                                    legacyOptions={
-                                        legacyOptions
-                                    }
-                                    defaultValue={
-                                        colonist.legacyId?.toString() ??
-                                        null
-                                    }
-                                />
-                            </Stack>
-                        </Card>
-
-                        {/* Save */}
-                        <Group justify="flex-end">
                             <Button
-                                type="submit"
+                                component="a"
+                                href={`/colonists/${colonist.id}`}
+                                variant="subtle"
                                 color="mesa"
-                                size="md"
                             >
-                                Save Changes
+                                Back to Colonist
                             </Button>
                         </Group>
-                    </Stack>
-                </form>
+                    </div>
+                    <form
+                        id="resurrect-colonist-form"
+                        action={`/api/colonists/${colonist.id}/resurrect`}
+                        method="POST"
+                    />
+                    {/* Colonist information form */}
+                    <form
+                        action={`/api/colonists/${colonist.id}/edit`}
+                        method="POST"
+                        encType="multipart/form-data"
+                    >
+                        <Stack gap="lg">
 
-                {/* Relationships */}
-                <Card
-                    shadow="sm"
-                    padding="xl"
-                    radius="md"
-                    withBorder
-                    bg="#161616"
-                    style={{
-                        borderColor: "#292929",
-                    }}
-                >
-                    <Stack gap="xl">
-                        <div>
-                            <Title order={3}>
-                                Relationships
-                            </Title>
-
-                            <Text
-                                c="dimmed"
-                                size="sm"
-                                mt={2}
+                            {/* Identity */}
+                            <Card
+                                shadow="sm"
+                                padding="xl"
+                                radius="md"
+                                withBorder
+                                bg="#161616"
+                                style={{
+                                    borderColor: "#292929",
+                                }}
                             >
-                                Manage this colonist's family and
-                                partnership relationships.
-                            </Text>
-                        </div>
+                                <Stack gap="md">
+                                    <div>
+                                        <Title order={3}>
+                                            Identity
+                                        </Title>
 
-                        <EditRelationships
-                            colonistId={
-                                colonistId
-                            }
-                            parentOptions={
-                                parentOptions
-                            }
-                            childOptions={
-                                childOptions
-                            }
-                            partnerOptions={
-                                partnerOptions
-                            }
-                            existingParents={
-                                existingParents
-                            }
-                            existingChildren={
-                                existingChildren
-                            }
-                            existingPartners={
-                                existingPartners
-                            }
-                        />
-                    </Stack>
-                </Card>
+                                        <Text
+                                            c="dimmed"
+                                            size="sm"
+                                            mt={2}
+                                        >
+                                            The colonist's name and basic
+                                            information.
+                                        </Text>
+                                    </div>
 
-                {/* Skills */}
-                <SkillsEditor
-                    mode="edit"
-                    colonistId={
-                        colonistId
-                    }
-                    skills={
-                        colonist.colonistSkills
-                    }
-                />
+                                    <Group
+                                        align="flex-start"
+                                        wrap="nowrap"
+                                    >
+                                        <PortraitUpload
+                                            existingImage={
+                                                colonist.imageURL
+                                            }
+                                        />
 
-                {/* Expertises */}
-                <ExpertiseEditor
-                    mode="edit"
-                    colonistId={
-                        colonistId
-                    }
-                    expertises={
-                        existingExpertises
-                    }
-                    availableExpertises={
-                        availableExpertises
-                    }
-                />
-            </Stack>
-            </ColonistIdentityProvider>
-        </main>
+                                        <Stack
+                                            style={{
+                                                flex: 1,
+                                            }}
+                                            gap="md"
+                                        >
+                                            <Group grow>
+                                                <TextInput
+                                                    name="firstName"
+                                                    label="First name"
+                                                    placeholder="First name"
+                                                    defaultValue={
+                                                        colonist.firstName
+                                                    }
+                                                    required
+                                                />
+
+                                                <TextInput
+                                                    name="nickname"
+                                                    label="Nickname"
+                                                    placeholder="Nickname"
+                                                    defaultValue={
+                                                        colonist.nickname ??
+                                                        ""
+                                                    }
+                                                />
+
+                                                <TextInput
+                                                    name="lastName"
+                                                    label="Last name"
+                                                    placeholder="Last name"
+                                                    defaultValue={
+                                                        colonist.lastName
+                                                    }
+                                                    required
+                                                />
+                                            </Group>
+
+                                            <Group
+                                                align="flex-end"
+                                                wrap="nowrap"
+                                            >
+                                                <TextInput
+                                                    name="title"
+                                                    label="Title"
+                                                    placeholder="Optional title"
+                                                    defaultValue={
+                                                        colonist.title ??
+                                                        ""
+                                                    }
+                                                    style={{
+                                                        flex: 1,
+                                                    }}
+                                                />
+
+                                                <Select
+                                                    name="gender"
+                                                    label="Gender"
+                                                    placeholder="Gender"
+                                                    data={[
+                                                        {
+                                                            value: "Male",
+                                                            label: "Male",
+                                                        },
+                                                        {
+                                                            value: "Female",
+                                                            label: "Female",
+                                                        },
+                                                    ]}
+                                                    defaultValue={
+                                                        colonist.gender
+                                                    }
+                                                    required
+                                                    style={{
+                                                        width: 140,
+                                                    }}
+                                                />
+                                            </Group>
+                                        </Stack>
+                                    </Group>
+                                </Stack>
+                            </Card>
+
+                            {/* Birth */}
+                            <Card
+                                shadow="sm"
+                                padding="xl"
+                                radius="md"
+                                withBorder
+                                bg="#161616"
+                                style={{
+                                    borderColor: "#292929",
+                                }}
+                            >
+                                <Stack gap="md">
+                                    <div>
+                                        <Title order={3}>
+                                            Birth
+                                        </Title>
+
+                                        <Text
+                                            c="dimmed"
+                                            size="sm"
+                                            mt={2}
+                                        >
+                                            When the colonist was born.
+                                        </Text>
+                                    </div>
+
+                                    <Group grow>
+                                        <Select
+                                            name="birthDay"
+                                            label="Day"
+                                            placeholder="Day"
+                                            data={days}
+                                            defaultValue={
+                                                colonist.birthDay?.toString() ??
+                                                null
+                                            }
+                                            clearable
+                                        />
+
+                                        <Select
+                                            name="birthMonth"
+                                            label="Month"
+                                            placeholder="Month"
+                                            data={months}
+                                            defaultValue={
+                                                colonist.birthMonth?.toString() ??
+                                                null
+                                            }
+                                            clearable
+                                        />
+
+                                        <TextInput
+                                            name="birthYear"
+                                            label="Year"
+                                            placeholder="Year"
+                                            type="number"
+                                            defaultValue={
+                                                colonist.birthYear?.toString() ??
+                                                ""
+                                            }
+                                        />
+                                    </Group>
+                                </Stack>
+                            </Card>
+
+                            {/* Death */}
+                            <Card
+                                shadow="sm"
+                                padding="xl"
+                                radius="md"
+                                withBorder
+                                bg="#161616"
+                                style={{
+                                    borderColor: "#292929",
+                                }}
+                            >
+                                <Stack gap="md">
+                                    <div>
+                                        <Group justify="space-between" align="center">
+                                            <Title order={3}>
+                                                Death
+                                            </Title>
+
+                                            {colonist.isDead && (
+                                                <ActionIcon
+                                                    type="submit"
+                                                    form="resurrect-colonist-form"
+                                                    color="mesa"
+                                                    variant="light"
+                                                    size="lg"
+                                                    radius="md"
+                                                    title="Resurrect colonist"
+                                                    aria-label="Resurrect colonist"
+                                                >
+                                                    <ArrowBigUpDash size={18} />
+                                                </ActionIcon>
+                                            )}
+                                        </Group>
+
+                                        <Text
+                                            c="dimmed"
+                                            size="sm"
+                                            mt={2}
+                                        >
+                                            Enter a death date if known, or mark the colonist as dead if
+                                            their date of death is unknown.
+                                        </Text>
+                                    </div>
+
+                                    <Checkbox
+                                        name="deathDateUnknown"
+                                        label="Death date unknown"
+                                        description="The colonist is deceased, but their date of death is not recorded."
+                                        defaultChecked={
+                                            colonist.isDead &&
+                                            colonist.deathYear === null &&
+                                            colonist.deathMonth === null &&
+                                            colonist.deathDay === null
+                                        }
+                                    />
+
+                                    <Group grow>
+                                        <Select
+                                            name="deathDay"
+                                            label="Day"
+                                            placeholder="Day"
+                                            data={days}
+                                            defaultValue={colonist.deathDay?.toString() ?? null}
+                                            clearable
+                                        />
+
+                                        <Select
+                                            name="deathMonth"
+                                            label="Month"
+                                            placeholder="Month"
+                                            data={months}
+                                            defaultValue={colonist.deathMonth?.toString() ?? null}
+                                            clearable
+                                        />
+
+                                        <TextInput
+                                            name="deathYear"
+                                            label="Year"
+                                            placeholder="Year"
+                                            type="number"
+                                            defaultValue={colonist.deathYear?.toString() ?? ""}
+                                        />
+                                    </Group>
+                                </Stack>
+                            </Card>
+
+                            {/* Legacy */}
+                            <Card
+                                shadow="sm"
+                                padding="xl"
+                                radius="md"
+                                withBorder
+                                bg="#161616"
+                                style={{
+                                    borderColor: "#292929",
+                                }}
+                            >
+                                <Stack gap="md">
+                                    <div>
+                                        <Title order={3}>
+                                            Legacy
+                                        </Title>
+
+                                        <Text
+                                            c="dimmed"
+                                            size="sm"
+                                            mt={2}
+                                        >
+                                            Associate this colonist with a family
+                                            line.
+                                        </Text>
+                                    </div>
+
+                                    <LegacySelector
+                                        legacyOptions={
+                                            legacyOptions
+                                        }
+                                        defaultValue={
+                                            colonist.legacyId?.toString() ??
+                                            null
+                                        }
+                                    />
+                                </Stack>
+                            </Card>
+
+                            {/* Save */}
+                            <Group justify="flex-end">
+                                <Button
+                                    type="submit"
+                                    color="mesa"
+                                    size="md"
+                                >
+                                    Save Changes
+                                </Button>
+                            </Group>
+                        </Stack>
+                    </form>
+
+                    {/* Relationships */}
+                    <Card
+                        shadow="sm"
+                        padding="xl"
+                        radius="md"
+                        withBorder
+                        bg="#161616"
+                        style={{
+                            borderColor: "#292929",
+                        }}
+                    >
+                        <Stack gap="xl">
+                            <div>
+                                <Title order={3}>
+                                    Relationships
+                                </Title>
+
+                                <Text
+                                    c="dimmed"
+                                    size="sm"
+                                    mt={2}
+                                >
+                                    Manage this colonist's family and
+                                    partnership relationships.
+                                </Text>
+                            </div>
+
+                            <EditRelationships
+                                colonistId={
+                                    colonistId
+                                }
+                                parentOptions={
+                                    parentOptions
+                                }
+                                childOptions={
+                                    childOptions
+                                }
+                                partnerOptions={
+                                    partnerOptions
+                                }
+                                existingParents={
+                                    existingParents
+                                }
+                                existingChildren={
+                                    existingChildren
+                                }
+                                existingPartners={
+                                    existingPartners
+                                }
+                            />
+                        </Stack>
+                    </Card>
+
+                    {/* Skills */}
+                    <SkillsEditor
+                        mode="edit"
+                        colonistId={
+                            colonistId
+                        }
+                        skills={
+                            colonist.colonistSkills
+                        }
+                    />
+
+                    {/* Expertises */}
+                    <ExpertiseEditor
+                        mode="edit"
+                        colonistId={
+                            colonistId
+                        }
+                        expertises={
+                            existingExpertises
+                        }
+                        availableExpertises={
+                            availableExpertises
+                        }
+                    />
+                </Stack>
+            </ColonistIdentityProvider >
+        </main >
     );
 }

@@ -19,7 +19,7 @@ import ExpertiseEditor from "../skills/ExpertiseEditor";
 import {
     ColonistIdentityProvider,
 } from "@/app/lib/ColonistIdentityContext";
-import { ArrowBigUpDash } from "lucide-react";
+import { ArrowBigUpDash, Skull } from "lucide-react";
 
 
 export default async function EditColonist({
@@ -771,7 +771,16 @@ export default async function EditColonist({
                                                     title="Resurrect colonist"
                                                     aria-label="Resurrect colonist"
                                                 >
-                                                    <ArrowBigUpDash size={18} />
+                                                    <div style={{ position: "relative", width: 24, height: 24 }}>
+                                                        <Skull
+                                                            size={19}
+                                                            style={{ position: "absolute", bottom: 0, left: 0 }}
+                                                        />
+                                                        <ArrowBigUpDash
+                                                            size={16}
+                                                            style={{ position: "absolute", top: -4, right: -5 }}
+                                                        />
+                                                    </div>
                                                 </ActionIcon>
                                             )}
                                         </Group>

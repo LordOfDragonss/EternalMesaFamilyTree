@@ -16,7 +16,7 @@ import {
 } from "@mantine/core";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Copy, Search } from "lucide-react";
+import { Copy, Search, Skull } from "lucide-react";
 
 type Colonist = {
     id: number;
@@ -183,12 +183,9 @@ export default function CopyPresetModal({
                                             </Stack>
 
                                             {colonist.isDead && (
-                                                <Badge
-                                                    color="gray"
-                                                    variant="light"
-                                                >
-                                                    Deceased
-                                                </Badge>
+                                                <Tooltip label="Deceased">
+                                                    <Skull size={18} color="#909090" />
+                                                </Tooltip>
                                             )}
                                         </Group>
                                     </UnstyledButton>

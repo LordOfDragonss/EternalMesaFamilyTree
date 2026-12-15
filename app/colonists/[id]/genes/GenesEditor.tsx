@@ -338,10 +338,21 @@ export default function GenesEditor({
             })
             : false;
 
+        const hasExistingCategoryGene = isExclusiveCategory
+            ? [...endogenes, ...xenogenes].some((assignment) => {
+                if (assignment.geneId === geneId) return false;
+
+                const assignedGene = availableGenes.find(
+                    (entry) => entry.id === assignment.geneId
+                );
+
+                return assignedGene?.category === gene.category;
+            })
+            : false;
+
         const newAssignment = {
             geneId,
-            isActive:
-                !isExclusiveCategory && !hasActiveIncompatibleGene,
+            isActive: !hasExistingCategoryGene && !hasActiveIncompatibleGene,
         };
 
         if (type === "ENDOGENE") {

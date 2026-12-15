@@ -11,10 +11,11 @@ import {
     Stack,
     Text,
     TextInput,
+    Tooltip,
     UnstyledButton,
 } from "@mantine/core";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Skull } from "lucide-react";
 
 export type SourceColonist = {
     id: number;
@@ -301,12 +302,9 @@ export default function CopyColonistGenesModal({
                                                 </Stack>
 
                                                 {colonist.isDead && (
-                                                    <Badge
-                                                        color="gray"
-                                                        variant="light"
-                                                    >
-                                                        Deceased
-                                                    </Badge>
+                                                    <Tooltip label="Deceased">
+                                                        <Skull size={18} color="#909090" />
+                                                    </Tooltip>
                                                 )}
                                             </Group>
                                         </UnstyledButton>

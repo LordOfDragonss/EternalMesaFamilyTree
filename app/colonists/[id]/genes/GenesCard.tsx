@@ -24,8 +24,10 @@ import { useRouter } from "next/navigation";
 
 import {
     Pencil,
+    BookMarked,
     Dna,
     Copy,
+    CopyPlus,
     Search,
     ArrowLeft,
     Plus,
@@ -33,12 +35,17 @@ import {
     RefreshCw,
     X,
     Unlink,
+    UserRound,
 } from "lucide-react";
 
 import GenesEditor from "./GenesEditor";
 import GeneInfoTooltip from "./GeneInfoTooltip";
 import GeneIcon from "./GeneIcon";
 import GeneStatistics from "./GeneStatistics";
+import CopyColonistGenesModal, {
+    type CopiedGeneAssignment,
+    type SourceColonist,
+} from "./CopyColonistGenesModal";
 
 type GeneType = "ENDOGENE" | "XENOGENE";
 
@@ -108,6 +115,7 @@ type GenesCardProps = {
         version: number;
     } | null;
     genePresetVersion: number | null;
+    sourceColonists: SourceColonist[];
 };
 
 export default function GenesCard({
@@ -118,6 +126,7 @@ export default function GenesCard({
     geneIdentityName,
     genePreset,
     genePresetVersion,
+    sourceColonists,
 }: GenesCardProps) {
     const router = useRouter();
 
@@ -143,6 +152,10 @@ export default function GenesCard({
     const [detachModalOpened, setDetachModalOpened] = useState(false);
     const [detaching, setDetaching] = useState(false);
     const [detachError, setDetachError] = useState<string | null>(null);
+
+    const [copyModalOpened, setCopyModalOpened] = useState(false);
+    const [copying, setCopying] = useState(false);
+    const [copyError, setCopyError] = useState<string | null>(null);
 
     const filteredPresets = useMemo(() => {
         const query = search.trim().toLowerCase();
@@ -325,6 +338,88 @@ export default function GenesCard({
             setApplying(false);
         }
     }
+    async function copyColonistGenes(
+        importedGenes: CopiedGeneAssignment[],
+        mode: "MERGE" | "REPLACE"
+    ) {
+        setCopying(true);
+        setCopyError(null);
+
+        try {
+            let endogeneAssignments: {
+                geneId: number;
+                isActive: boolean;
+            }[] = [];
+
+            let xenogeneAssignments: {
+                geneId: number;
+                isActive: boolean;
+            }[] = [];
+
+            if (mode === "MERGE") {
+                endogeneAssignments = genes
+                    .filter((gene) => gene.geneType === "ENDOGENE")
+                    .map((gene) => ({
+                        geneId: gene.geneId,
+                        isActive: gene.isActive,
+                    }));
+
+                xenogeneAssignments = genes
+                    .filter((gene) => gene.geneType === "XENOGENE")
+                    .map((gene) => ({
+                        geneId: gene.geneId,
+                        isActive: gene.isActive,
+                    }));
+            }
+
+            for (const gene of importedGenes) {
+                const target =
+                    gene.geneType === "ENDOGENE"
+                        ? endogeneAssignments
+                        : xenogeneAssignments;
+
+                if (!target.some((entry) => entry.geneId === gene.geneId)) {
+                    target.push({
+                        geneId: gene.geneId,
+                        isActive: gene.isActive,
+                    });
+                }
+            }
+
+            const response = await fetch(
+                `/api/colonists/${colonistId}/genes`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        endogenes: endogeneAssignments,
+                        xenogenes: xenogeneAssignments,
+                    }),
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Failed to copy colonist genes."
+                );
+            }
+
+            setCopyModalOpened(false);
+            router.refresh();
+        } catch (err) {
+            setCopyError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong while copying genes."
+            );
+        } finally {
+            setCopying(false);
+        }
+    }
 
     function selectPreset(preset: GenePreset) {
         setSelectedPreset(preset);
@@ -442,13 +537,29 @@ export default function GenesCard({
                                     variant="light"
                                     color="kisa"
                                     size="lg"
-                                    onClick={() =>
-                                        setPresetModalOpened(true)
-                                    }
+                                    radius="md"
+                                    onClick={() => setPresetModalOpened(true)}
                                     aria-label="Apply gene preset"
                                 >
-                                    <Copy size={18} />
+                                    <BookMarked size={18} />
                                 </ActionIcon>
+                            </Tooltip>
+                            <Tooltip label="Copy genes from colonist">
+                                <Tooltip label="Copy genes from colonist">
+                                    <ActionIcon
+                                        variant="light"
+                                        color="kisa"
+                                        size="lg"
+                                        radius="md"
+                                        onClick={() => {
+                                            setCopyError(null);
+                                            setCopyModalOpened(true);
+                                        }}
+                                        aria-label="Copy genes from colonist"
+                                    >
+                                        <CopyPlus size={18} />
+                                    </ActionIcon>
+                                </Tooltip>
                             </Tooltip>
 
                             <Tooltip label="Edit genes">
@@ -984,6 +1095,24 @@ export default function GenesCard({
                     </Stack>
                 )}
             </Modal>
+
+            <CopyColonistGenesModal
+                opened={copyModalOpened}
+                onClose={() => {
+                    if (!copying) {
+                        setCopyModalOpened(false);
+                        setCopyError(null);
+                    }
+                }}
+                colonists={sourceColonists}
+                onApply={copyColonistGenes}
+            />
+
+            {copyError && (
+                <Text size="sm" c="red">
+                    {copyError}
+                </Text>
+            )}
 
             {/* Detach preset modal */}
             <Modal

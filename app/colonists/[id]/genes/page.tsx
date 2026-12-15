@@ -56,7 +56,7 @@ export default async function ColonistGenesPage({
         return <h1>Colonist not found</h1>;
     }
 
-    const [availableGenes, presets] = await Promise.all([
+    const [availableGenes, presets, sourceColonists] = await Promise.all([
         prisma.gene.findMany({
             include: {
                 geneTraits: {
@@ -74,6 +74,7 @@ export default async function ColonistGenesPage({
             },
             orderBy: { name: "asc" },
         }),
+
         prisma.genePreset.findMany({
             select: {
                 id: true,
@@ -88,6 +89,37 @@ export default async function ColonistGenesPage({
                 },
             },
             orderBy: { name: "asc" },
+        }),
+
+        prisma.colonist.findMany({
+            where: {
+                id: { not: colonistId },
+            },
+            select: {
+                id: true,
+                firstName: true,
+                nickname: true,
+                lastName: true,
+                imageURL: true,
+                isDead: true,
+                legacy: {
+                    select: {
+                        name: true,
+                        color: true,
+                    },
+                },
+                colonistGenes: {
+                    select: {
+                        geneId: true,
+                        geneType: true,
+                        isActive: true,
+                    },
+                },
+            },
+            orderBy: [
+                { firstName: "asc" },
+                { lastName: "asc" },
+            ],
         }),
     ]);
 
@@ -111,6 +143,7 @@ export default async function ColonistGenesPage({
                     genes={colonist.colonistGenes}
                     availableGenes={availableGenes}
                     presets={presets}
+                    sourceColonists={sourceColonists}
                     geneIdentityName={colonist.geneIdentityName}
                     genePreset={colonist.genePreset}
                     genePresetVersion={colonist.genePresetVersion}
